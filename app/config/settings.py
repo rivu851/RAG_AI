@@ -116,6 +116,24 @@ class Settings(BaseSettings):
     ingestion_max_retries: int = Field(default=3, ge=0)
     knowledge_version_source: Literal["backend", "local"] = "backend"  # local = development only
 
+    # --- Agentic runtime (Phase 3) ----------------------------------------
+    agent_checkpointer: Literal["mongo", "memory"] = "mongo"  # memory = development/test only
+    agent_checkpoint_retention_days: int = Field(default=30, ge=1, le=3650)
+    agent_entitlement_source: Literal["backend", "allow_all"] = "backend"  # allow_all = development only
+    agent_allow_real_side_effects: bool = False  # live CRM/email/REST calls stay off until explicitly enabled
+    agent_local_deployment_runtime: bool = False  # development only: AI service may write `deployments`
+    agent_api_allowed_hosts: str | None = None  # global allowlist for REST tools (comma separated)
+    agent_max_steps_ceiling: int = Field(default=50, ge=1)
+    agent_max_tool_calls_ceiling: int = Field(default=20, ge=0)
+    agent_timeout_ceiling_seconds: int = Field(default=300, ge=1)
+    agent_max_tokens_ceiling: int = Field(default=60_000, ge=1)
+    agent_max_concurrent_runs_per_workspace: int = Field(default=10, ge=1)
+    agent_max_clarification_rounds: int = Field(default=3, ge=1, le=10)
+    agent_approval_ttl_seconds: int = Field(default=3600, ge=60)
+    agent_stale_run_seconds: int = Field(default=600, ge=30)
+    agent_lease_seconds: int = Field(default=600, ge=60)  # concurrency lease TTL; renewed at every node; effective TTL is >= timeout ceiling + 60
+    agent_max_abandoned_tool_threads: int = Field(default=8, ge=1)  # blocked in-process tool threads we refuse to exceed
+
     # ------------------------------------------------------------------ #
     @field_validator("*", mode="before")
     @classmethod
@@ -141,9 +159,16 @@ class Settings(BaseSettings):
     def _fail_closed_when_strict(self) -> "Settings":
         if self.app_env not in STRICT_ENVS:
             return self
-        if self.dev_sync_ingestion or self.knowledge_version_source == "local":
+        if (
+            self.dev_sync_ingestion
+            or self.knowledge_version_source == "local"
+            or self.agent_checkpointer == "memory"
+            or self.agent_entitlement_source == "allow_all"
+            or self.agent_local_deployment_runtime
+        ):
             raise ConfigurationError(
-                "DEV_SYNC_INGESTION and KNOWLEDGE_VERSION_SOURCE=local are development-only options"
+                "DEV_SYNC_INGESTION, KNOWLEDGE_VERSION_SOURCE=local, AGENT_CHECKPOINTER=memory, "
+                "AGENT_ENTITLEMENT_SOURCE=allow_all and AGENT_LOCAL_DEPLOYMENT_RUNTIME are development-only options"
             )
         problems = self.missing_required()
         token = self.internal_service_token
@@ -183,6 +208,11 @@ class Settings(BaseSettings):
     @property
     def crawl_global_allowlist(self) -> list[str]:
         raw = self.crawl_allowed_domains or ""
+        return [d.strip().lower() for d in raw.split(",") if d.strip()]
+
+    @property
+    def agent_api_host_allowlist(self) -> list[str]:
+        raw = self.agent_api_allowed_hosts or ""
         return [d.strip().lower() for d in raw.split(",") if d.strip()]
 
     @property

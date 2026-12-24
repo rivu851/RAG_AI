@@ -168,3 +168,94 @@ app/
   rag/ agentic/ learning/ scaffolding for later phases
 tests/                    unit, integration (mock backend), security, evaluation (empty)
 ```
+
+---
+
+## Phase 3 — Agentic AI (`AGENTIC_RAG`) on the shared knowledge infrastructure
+
+`RAG_ONLY` is unchanged (the original 225 tests still pass). `AGENTIC_RAG` adds an **Agent Factory** that turns a business description into a validated, typed **workflow spec**, and one **common LangGraph runtime** that executes any such spec. There is no per-customer or generated code.
+
+> **Verification status.** Everything below is verified with **mocks only** (mongomock, scripted LLM, mock backend, mock CRM/email/REST). Real Gemini, Atlas Vector Search, a real MongoDB checkpointer, Redis/Celery and real business integrations are **UNVERIFIED** (the live tests skip with an explicit reason). Container/Kubernetes isolation is **not implemented or verified**; `IsolatedWorkerPlanner` only produces a plan.
+
+### Architecture
+
+```
+app/agentic/
+  factory/     requirement_analyzer -> clarification -> tool_selector (+resolve_knowledge_base) -> workflow_generator
+               -> spec_generator -> agent_validator -> agent_builder           (deterministic composer; LLM proposals must pass the validator)
+  graphs/      state.py (typed AgentState) · conditions.py (restricted predicates) · graph_builder.py (JSON -> StateGraph)
+               graph_executor.py (run/resume/stream) · nodes/{catalog,impl}.py (16 trusted node implementations)
+  tools/       tool_registry · tool_executor · crm/email/api adapters · rag_tool (read-only, reuses RagPipeline) · demo_tools
+  memory/      checkpoint_store (MongoDB checkpointer) · conversation_memory · summarizer
+  runtime/     execution_limits · approval_manager · deployment_manager · context
+  guardrails/  input_guard · output_guard · permission_guard · tool_guard
+  agent_pipeline.py   the facade used by the API
+```
+
+**Factory sequence:** analyze_requirements → request_clarification → resolve_knowledge_base → select_tools → generate_agent_workflow → generate_agent_spec → validate_agent → build_agent → test_agent → prepare_deployment. Lifecycle `DRAFT → VALIDATED → BUILT → TESTED → PUBLISHED`; **the backend owns publication** (`deployments`). The AI service only runs specs reachable through an ACTIVE deployment pointing at a `PUBLISHED` spec whose hash matches.
+
+### Workflow schema (typed JSON, never code)
+
+`AgentSpecification.workflow` is a `WorkflowDefinition`: `entryPoint`, `nodes[]` (`id`, `type`, whitelisted `config`), `edges[]` (`source`, `target`, optional `condition`), `intents`, `slots`, `approvalGates`, `policy`, optional `subgraphs`. Node types: input_validation, intent_classifier, slot_collection, rag, tool, approval, human_escalation, response, output_validation, error_handler, terminal, subgraph, …
+
+Conditions are `{all|any: [{field, op, value}]}`. `field` must match a whitelist of state paths (`intent`, `rag.sufficient`, `tool.<node>.<field>`, `approval.status`, `slots.<name>`, `guard.blocked`, …); `op` is one of `eq, neq, in, not_in, gt, gte, lt, lte, exists, not_exists, contains, truthy, falsy`. Unknown fields, extra keys (`code`, `eval`, …) and unknown tools are rejected by validation (HTTP 422 / `valid:false`). The builder compiles to a LangGraph `StateGraph` using only trusted node factories — no `eval`/`exec`.
+
+### Runtime guarantees
+
+* **Typed state + persistent checkpoints** (`agent_checkpoints`, thread id `workspace:assistant:conversation:run`; TTL retention).
+* **Pinning:** the run stores `specSnapshot`, `specHash` and `knowledgeVersion`; resume uses the snapshot (hash verified), and RAG calls use `min(pinned, published)` version.
+* **Bounded:** steps, tool calls, active wall-clock time, retries, tokens, per-workspace concurrency; Settings ceilings clamp spec values.
+* **Tool execution order:** allowlist → registry (workspace-scoped) → enabled → scopes → input JSON-schema → approval proof → credentials → durable idempotency record → adapter (timeout, bounded retry) → output schema + secret scrubbing. Non-idempotent side effects are never blindly retried (`outcome_uncertain`).
+* **Approvals (LangGraph `interrupt`/resume):** the run pauses with `APPROVAL_REQUIRED`; the backend owns the decision. On resume the authoritative record is re-fetched and must match approvalId, run, tool, **action hash** (binds the exact arguments), status, expiry, a reviewer, no self-approval, and no replay. Cancelling a paused run revokes the approval and deletes the checkpoint.
+* **Learning loop:** a RAG miss inside an agent reports a knowledge gap (reused event). Tool/API failures, missing permissions, denied approvals and provider outages are **not** gaps. Agent answers are never auto-approved or indexed.
+* No hidden reasoning is returned: only response text, citations and structured trace events.
+
+### Tool registration
+
+Tools live in the backend-owned `tools` collection (and platform tools such as `rag_search`). Fields: `toolId, workspaceId, name, description, adapterType (crm|email|rest_api|rag), inputSchema, outputSchema, requiredScopes, credentialRef, riskLevel, requiresApproval, timeoutSeconds, retryPolicy, enabled`. Credentials are *references* resolved at call time and never enter prompts, events or traces. Validate with `POST /internal/tools/validate`. Mock adapters exist for CRM, email and REST and are only installable in development/test. Real CRM/email fail closed without a provider; real side effects need `AGENT_ALLOW_REAL_SIDE_EFFECTS=true`. REST tools: https only, host allowlist, no redirects, 256 KB cap, DNS-pinned connections.
+
+### Creating an agent (mocked demo)
+
+```powershell
+.venv\Scripts\python.exe scripts\demo_agent_factory.py     # Support, Order Tracking, Lead Generation via the factory
+.venv\Scripts\python.exe scripts\demo_agent_runtime.py     # RAG + escalation + event stream on the common runtime
+.venv\Scripts\python.exe scripts\demo_agent_approval.py    # pause -> approve -> resume; replay and denial do nothing
+```
+
+Over HTTP: `POST /internal/agents/analyze` → (`/clarify` while `CLARIFICATION_REQUIRED`) → `/generate` → `/validate` → `/test` → hand the TESTED spec to the backend to publish → `/run`.
+
+### Internal API (`docs/openapi-internal.json`, regenerate with `python scripts/export_openapi.py`)
+
+Same headers as RAG (`X-Internal-Service-Token`, `X-Workspace-Id`, `X-Assistant-Id`, `X-Knowledge-Base-Id`); body tenant ids must match (`400 tenant_scope_violation`); AGENTIC_RAG entitlement is checked with the backend (`403`).
+
+| Endpoint | Purpose |
+|---|---|
+| `POST /internal/agents/analyze` · `/clarify` · `/generate` · `/validate` · `/build` · `/test` · `/prepare-deployment` | Agent Factory |
+| `POST /internal/agents/run` · `/run/stream` (SSE) | run the published agent |
+| `GET /internal/agents/runs/{runId}` · `POST .../resume` · `POST .../cancel` | status, approval resume (or `recover:true` for a stale RUNNING run), cancel |
+| `GET /internal/tools` · `POST /internal/tools/validate` | tool registry |
+
+SSE events: `run_started, node_started, retrieval_completed, tool_started, tool_completed, approval_required, response_delta, run_completed, run_failed, run_cancelled` (plus `approval_resolved`, `run_resumed`, `escalated`).
+
+### Backend contracts (RAGBOT_BE must provide)
+
+`GET /internal/ai/workspaces/{ws}/entitlements` · `POST /internal/ai/approvals` · `GET /internal/ai/approvals/{id}` · `POST /internal/ai/approvals/{id}/revoke` · `POST /internal/ai/escalations` · `POST /internal/ai/agent-runs/{runId}/status` (plus the Phase 2 knowledge-version and gap endpoints). Backend-owned collections: `agent_specs`, `tools`, `deployments`, `action_approvals`. AI-owned: `agent_runs`, `agent_checkpoints`, `tool_execution_records`. Run `python scripts/create_agent_indexes.py` once per environment (the unique indexes on `tool_execution_records` are what make side-effect de-duplication durable; the service also ensures them on startup).
+
+### Deployment requirements and security limitations
+
+* **Network egress must be restricted at the network level** (security groups / firewall / Kubernetes NetworkPolicy): allow only MongoDB, Redis, S3, the Gemini API, the backend, and explicitly approved business API hosts; deny link-local/metadata (169.254.0.0/16), RFC1918 and loopback ranges. Application-level checks (URL validation, allowlists, `PinnedIPTransport` which connects to the validated IP to close the DNS-rebinding window) are defence in depth, **not a substitute**, and are unverified against real networks.
+* Tool timeouts: REST adapters enforce socket-level deadlines (cancellable); blocking adapters may opt into killable child processes; any other in-process call **cannot be cancelled** (the thread is abandoned, bounded, and a timed-out side effect is recorded `UNCERTAIN`, never auto-retried). Per-workspace concurrency uses atomic leases. The SMTP provider and real CRM adapter are not implemented/verified. Worker isolation is plan-only. The mongomock-based checkpoint tests do not prove behaviour on real MongoDB (live test provided, UNVERIFIED).
+* Production refuses: `AGENT_CHECKPOINTER=memory`, `AGENT_ENTITLEMENT_SOURCE=allow_all`, `AGENT_LOCAL_DEPLOYMENT_RUNTIME=true`.
+
+### Tests
+
+```powershell
+.venv\Scripts\python.exe -m pytest -q                                   # everything (live tests skip as UNVERIFIED)
+.venv\Scripts\python.exe -m pytest tests/unit tests/integration/test_agent_runtime.py tests/integration/test_agent_approvals.py tests/integration/test_agent_api.py tests/security/test_agent_security.py tests/evaluation -q
+.venv\Scripts\python.exe -m pytest -rs tests/integration/test_agent_real_services.py   # shows what is UNVERIFIED and why
+```
+
+
+### Hardening pass
+
+Integration contract for the Express backend: [`docs/BACKEND_INTEGRATION.md`](docs/BACKEND_INTEGRATION.md). Verification status per feature (implemented / mock-tested / live-tested / unverified): [`docs/PRODUCTION_READINESS.md`](docs/PRODUCTION_READINESS.md). `docs/openapi-internal.json` is checked against the live app by `tests/unit/test_openapi_contract.py`.

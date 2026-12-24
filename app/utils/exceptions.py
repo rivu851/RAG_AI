@@ -113,3 +113,21 @@ class ConflictError(AppError):
 
 class BadRequestError(AppError):
     status_code, code = 400, "bad_request"
+
+
+class EntitlementError(AppError):
+    status_code, code = 403, "entitlement_required"
+
+
+class LimitExceededError(AppError):
+    """An execution limit (steps, tool calls, tokens, time, concurrency) was hit."""
+
+    status_code, code = 429, "limit_exceeded"
+
+
+class ToolError(AppError):
+    status_code, code = 502, "tool_error"
+
+    def __init__(self, message: str | None = None, *, retryable: bool = False, details=None) -> None:
+        super().__init__(message, details=details)
+        self.retryable = retryable

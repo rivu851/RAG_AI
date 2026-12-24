@@ -51,6 +51,10 @@ from app.utils.exceptions import InvalidContentError, NotFoundError, ProviderErr
 logger = logging.getLogger(__name__)
 
 
+class _SkipGapRecording(Exception):
+    pass
+
+
 def _ms(t0: float) -> float:
     return round((time.perf_counter() - t0) * 1000, 2)
 
@@ -60,6 +64,8 @@ class QueryOptions:
     top_k: int | None = None
     mode: str | None = None
     min_score: float | None = None
+    record_gaps: bool = True  # sandbox/test runs must not pollute real knowledge gaps
+    knowledge_version: int | None = None  # pin (agents): effective version = min(pinned, currently published)
 
 
 @dataclass
@@ -71,6 +77,7 @@ class PreparedQuery:
     vector: list[float]
     started: float
     timings: dict[str, float] = field(default_factory=dict)
+    record_gaps: bool = True
 
     @property
     def sufficient(self) -> bool:
@@ -243,6 +250,8 @@ class RagPipeline:
         timings: dict[str, float] = {}
         t = time.perf_counter()
         version = self.versions.resolve(tenant)
+        if o.knowledge_version is not None:
+            version = min(version, o.knowledge_version)  # a pin can never expose unpublished knowledge
         timings["versionMs"] = _ms(t)
         t = time.perf_counter()
         vector = self.embedder.embed_query(query)
@@ -278,7 +287,7 @@ class RagPipeline:
         started = time.perf_counter()
         history = history or []
         result, vector, timings = self.retrieve(tenant, self._retrieval_query(question, history), options)
-        return PreparedQuery(tenant, question, history, result, vector, started, timings)
+        return PreparedQuery(tenant, question, history, result, vector, started, timings, record_gaps=(options.record_gaps if options else True))
 
     def _evidence_out(self, p: PreparedQuery) -> EvidenceOut:
         a = p.retrieval.assessment
@@ -290,7 +299,11 @@ class RagPipeline:
         if not decision.is_gap:  # assessment was sufficient but nothing usable came back
             decision.is_gap, decision.reason = True, gap_reason
         try:
+            if not p.record_gaps:
+                raise _SkipGapRecording
             outcome = self.gaps.record(p.tenant, p.question, decision, a, knowledge_version=p.retrieval.knowledge_version, question_vector=p.vector)
+        except _SkipGapRecording:
+            outcome = GapOutcome(True, reason=decision.reason)
         except Exception:  # recording a gap must never turn a valid fallback into an error
             logger.exception("knowledge_gap_record_failed")
             outcome = GapOutcome(True, reason=decision.reason)

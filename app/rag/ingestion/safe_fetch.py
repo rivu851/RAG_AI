@@ -8,10 +8,10 @@ Every hop (initial URL and each redirect) is validated:
 Redirects are followed manually (never by httpx) so they are re-validated.
 Response bodies are streamed with a hard byte cap.
 
-Residual risk (documented in README): DNS is resolved by us and again by the
-HTTP stack, so a rebinding attacker with a TTL=0 record could in theory swap the
-answer between the two. Run the crawler workers with egress rules that block
-private ranges at the network level as defence in depth.
+DNS rebinding: the default transport (`PinnedIPTransport`) resolves the host itself,
+validates every answer and connects to that exact IP, so the connection cannot be
+redirected after validation. Network-level egress rules that block private ranges are
+still REQUIRED in production as defence in depth (proxies, IPv6 oddities, library bugs).
 """
 
 from __future__ import annotations
@@ -91,6 +91,10 @@ class SafeFetcher:
         self._max_bytes = max_bytes
         self._max_redirects = max_redirects
         self._resolver = resolver
+        if transport is None:
+            from app.rag.ingestion.pinned_transport import PinnedIPTransport
+
+            transport = PinnedIPTransport(resolver)  # connect to the validated IP: closes the DNS-rebinding window
         self._client = httpx.Client(
             headers={"User-Agent": user_agent, "Accept": "text/html,application/xhtml+xml,text/plain,application/xml;q=0.9,*/*;q=0.1"},
             timeout=timeout,

@@ -1,0 +1,6023 @@
+{
+  "components": {
+    "schemas": {
+      "AgentRequirements": {
+        "additionalProperties": false,
+        "properties": {
+          "agentName": {
+            "default": "",
+            "maxLength": 100,
+            "title": "Agentname",
+            "type": "string"
+          },
+          "approvalRequired": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Approvalrequired"
+          },
+          "approvalRules": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 15,
+            "title": "Approvalrules",
+            "type": "array"
+          },
+          "businessObjective": {
+            "default": "",
+            "maxLength": 1000,
+            "title": "Businessobjective",
+            "type": "string"
+          },
+          "businessRules": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 30,
+            "title": "Businessrules",
+            "type": "array"
+          },
+          "escalationConditions": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 15,
+            "title": "Escalationconditions",
+            "type": "array"
+          },
+          "inputRequirements": {
+            "items": {
+              "$ref": "#/components/schemas/SlotSpec"
+            },
+            "maxItems": 20,
+            "title": "Inputrequirements",
+            "type": "array"
+          },
+          "integrations": {
+            "items": {
+              "$ref": "#/components/schemas/IntegrationNeed"
+            },
+            "maxItems": 15,
+            "title": "Integrations",
+            "type": "array"
+          },
+          "intents": {
+            "items": {
+              "$ref": "#/components/schemas/IntentSpec"
+            },
+            "maxItems": 15,
+            "title": "Intents",
+            "type": "array"
+          },
+          "knowledgeSources": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 20,
+            "title": "Knowledgesources",
+            "type": "array"
+          },
+          "leadConsentText": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Leadconsenttext"
+          },
+          "openQuestions": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 15,
+            "title": "Openquestions",
+            "type": "array"
+          },
+          "outputRequirements": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 10,
+            "title": "Outputrequirements",
+            "type": "array"
+          },
+          "purpose": {
+            "default": "",
+            "maxLength": 500,
+            "title": "Purpose",
+            "type": "string"
+          },
+          "requiredToolCapabilities": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 20,
+            "title": "Requiredtoolcapabilities",
+            "type": "array"
+          },
+          "sensitiveOperations": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 15,
+            "title": "Sensitiveoperations",
+            "type": "array"
+          },
+          "successCriteria": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 15,
+            "title": "Successcriteria",
+            "type": "array"
+          },
+          "verificationMethod": {
+            "anyOf": [
+              {
+                "maxLength": 300,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Verificationmethod"
+          }
+        },
+        "title": "AgentRequirements",
+        "type": "object"
+      },
+      "AgentSpecification": {
+        "additionalProperties": false,
+        "properties": {
+          "assistantId": {
+            "title": "Assistantid",
+            "type": "string"
+          },
+          "deployment": {
+            "$ref": "#/components/schemas/DeploymentConfig"
+          },
+          "description": {
+            "default": "",
+            "maxLength": 500,
+            "title": "Description",
+            "type": "string"
+          },
+          "intents": {
+            "items": {
+              "$ref": "#/components/schemas/IntentSpec"
+            },
+            "maxItems": 15,
+            "title": "Intents",
+            "type": "array"
+          },
+          "knowledge": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/KnowledgeConfig"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "memoryConfig": {
+            "$ref": "#/components/schemas/MemoryConfig"
+          },
+          "modelConfig": {
+            "$ref": "#/components/schemas/ModelConfig"
+          },
+          "name": {
+            "maxLength": 100,
+            "title": "Name",
+            "type": "string"
+          },
+          "policies": {
+            "$ref": "#/components/schemas/ExecutionPolicy"
+          },
+          "requirements": {
+            "$ref": "#/components/schemas/AgentRequirements"
+          },
+          "slots": {
+            "items": {
+              "$ref": "#/components/schemas/SlotSpec"
+            },
+            "maxItems": 20,
+            "title": "Slots",
+            "type": "array"
+          },
+          "specHash": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Spechash"
+          },
+          "status": {
+            "$ref": "#/components/schemas/AgentStatus",
+            "default": "DRAFT"
+          },
+          "toolIds": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 30,
+            "title": "Toolids",
+            "type": "array"
+          },
+          "version": {
+            "default": 1,
+            "minimum": 1.0,
+            "title": "Version",
+            "type": "integer"
+          },
+          "workflow": {
+            "$ref": "#/components/schemas/WorkflowDefinition"
+          },
+          "workspaceId": {
+            "title": "Workspaceid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "workspaceId",
+          "assistantId",
+          "name",
+          "workflow"
+        ],
+        "title": "AgentSpecification",
+        "type": "object"
+      },
+      "AgentStatus": {
+        "enum": [
+          "DRAFT",
+          "VALIDATED",
+          "BUILT",
+          "TESTED",
+          "PUBLISHED"
+        ],
+        "title": "AgentStatus",
+        "type": "string"
+      },
+      "AgentTestCase": {
+        "additionalProperties": false,
+        "properties": {
+          "approveWith": {
+            "anyOf": [
+              {
+                "enum": [
+                  "approved",
+                  "denied"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Approvewith"
+          },
+          "expectIntent": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expectintent"
+          },
+          "expectResponseContains": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Expectresponsecontains",
+            "type": "array"
+          },
+          "expectStatus": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RunStatus"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "expectToolIds": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Expecttoolids",
+            "type": "array"
+          },
+          "messages": {
+            "items": {
+              "$ref": "#/components/schemas/RunMessage"
+            },
+            "maxItems": 20,
+            "minItems": 1,
+            "title": "Messages",
+            "type": "array"
+          },
+          "name": {
+            "maxLength": 100,
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "messages"
+        ],
+        "title": "AgentTestCase",
+        "type": "object"
+      },
+      "AnalysisResult": {
+        "properties": {
+          "clarification": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ClarificationRequest"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "requirements": {
+            "$ref": "#/components/schemas/AgentRequirements"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "usage": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Usage",
+            "type": "object"
+          }
+        },
+        "required": [
+          "status",
+          "requirements"
+        ],
+        "title": "AnalysisResult",
+        "type": "object"
+      },
+      "AnalyzeRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "assistantId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Must match X-Assistant-Id if sent",
+            "title": "Assistantid"
+          },
+          "description": {
+            "maxLength": 8000,
+            "minLength": 10,
+            "title": "Description",
+            "type": "string"
+          },
+          "knowledgeBaseId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Must match X-Knowledge-Base-Id if sent",
+            "title": "Knowledgebaseid"
+          },
+          "workspaceId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Must match X-Workspace-Id if sent",
+            "title": "Workspaceid"
+          }
+        },
+        "required": [
+          "description"
+        ],
+        "title": "AnalyzeRequest",
+        "type": "object"
+      },
+      "ApprovalGate": {
+        "additionalProperties": false,
+        "properties": {
+          "forNode": {
+            "title": "Fornode",
+            "type": "string"
+          },
+          "reason": {
+            "default": "Sensitive action requires human approval",
+            "maxLength": 300,
+            "title": "Reason",
+            "type": "string"
+          },
+          "ttlSeconds": {
+            "anyOf": [
+              {
+                "maximum": 86400.0,
+                "minimum": 60.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ttlseconds"
+          }
+        },
+        "required": [
+          "forNode"
+        ],
+        "title": "ApprovalGate",
+        "type": "object"
+      },
+      "ApprovedQAInput": {
+        "additionalProperties": false,
+        "properties": {
+          "answer": {
+            "maxLength": 6000,
+            "minLength": 3,
+            "title": "Answer",
+            "type": "string"
+          },
+          "approvalId": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_\\-:]+$",
+            "title": "Approvalid",
+            "type": "string"
+          },
+          "approvedBy": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Approvedby"
+          },
+          "gapId": {
+            "anyOf": [
+              {
+                "pattern": "^[0-9a-fA-F]{24}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gapid"
+          },
+          "question": {
+            "maxLength": 1000,
+            "minLength": 3,
+            "title": "Question",
+            "type": "string"
+          },
+          "status": {
+            "default": "APPROVED",
+            "enum": [
+              "APPROVED",
+              "REVOKED",
+              "REJECTED",
+              "PENDING"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "approvalId",
+          "question",
+          "answer"
+        ],
+        "title": "ApprovedQAInput",
+        "type": "object"
+      },
+      "Citation": {
+        "properties": {
+          "chunkId": {
+            "title": "Chunkid",
+            "type": "string"
+          },
+          "documentId": {
+            "title": "Documentid",
+            "type": "string"
+          },
+          "headings": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Headings",
+            "type": "array"
+          },
+          "index": {
+            "description": "Passage number used as [n] in the answer",
+            "title": "Index",
+            "type": "integer"
+          },
+          "pageNumber": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pagenumber"
+          },
+          "similarity": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Similarity"
+          },
+          "snippet": {
+            "description": "Verbatim excerpt of the cited passage",
+            "title": "Snippet",
+            "type": "string"
+          },
+          "sourceId": {
+            "title": "Sourceid",
+            "type": "string"
+          },
+          "sourceUrl": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sourceurl"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          }
+        },
+        "required": [
+          "index",
+          "chunkId",
+          "documentId",
+          "sourceId",
+          "snippet"
+        ],
+        "title": "Citation",
+        "type": "object"
+      },
+      "ClarificationAnswer": {
+        "additionalProperties": false,
+        "properties": {
+          "answer": {
+            "maxLength": 2000,
+            "title": "Answer",
+            "type": "string"
+          },
+          "question": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Question"
+          },
+          "questionId": {
+            "title": "Questionid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "questionId",
+          "answer"
+        ],
+        "title": "ClarificationAnswer",
+        "type": "object"
+      },
+      "ClarificationQuestion": {
+        "additionalProperties": false,
+        "properties": {
+          "critical": {
+            "default": true,
+            "title": "Critical",
+            "type": "boolean"
+          },
+          "id": {
+            "pattern": "^[a-z][a-z0-9_]{0,60}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "question": {
+            "maxLength": 400,
+            "title": "Question",
+            "type": "string"
+          },
+          "reason": {
+            "default": "",
+            "maxLength": 300,
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "question"
+        ],
+        "title": "ClarificationQuestion",
+        "type": "object"
+      },
+      "ClarificationRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "exhausted": {
+            "default": false,
+            "title": "Exhausted",
+            "type": "boolean"
+          },
+          "maxRounds": {
+            "default": 3,
+            "title": "Maxrounds",
+            "type": "integer"
+          },
+          "questions": {
+            "items": {
+              "$ref": "#/components/schemas/ClarificationQuestion"
+            },
+            "title": "Questions",
+            "type": "array"
+          },
+          "round": {
+            "default": 1,
+            "title": "Round",
+            "type": "integer"
+          },
+          "status": {
+            "const": "CLARIFICATION_REQUIRED",
+            "default": "CLARIFICATION_REQUIRED",
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "questions"
+        ],
+        "title": "ClarificationRequest",
+        "type": "object"
+      },
+      "ClarifyRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "answers": {
+            "items": {
+              "$ref": "#/components/schemas/ClarificationAnswer"
+            },
+            "maxItems": 30,
+            "title": "Answers",
+            "type": "array"
+          },
+          "assistantId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Must match X-Assistant-Id if sent",
+            "title": "Assistantid"
+          },
+          "knowledgeBaseId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Must match X-Knowledge-Base-Id if sent",
+            "title": "Knowledgebaseid"
+          },
+          "requirements": {
+            "$ref": "#/components/schemas/AgentRequirements"
+          },
+          "round": {
+            "default": 1,
+            "maximum": 10.0,
+            "minimum": 1.0,
+            "title": "Round",
+            "type": "integer"
+          },
+          "workspaceId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Must match X-Workspace-Id if sent",
+            "title": "Workspaceid"
+          }
+        },
+        "required": [
+          "requirements"
+        ],
+        "title": "ClarifyRequest",
+        "type": "object"
+      },
+      "ConfidenceOut": {
+        "properties": {
+          "components": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "title": "Components",
+            "type": "object"
+          },
+          "level": {
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ],
+            "title": "Level",
+            "type": "string"
+          },
+          "method": {
+            "default": "heuristic_v1",
+            "title": "Method",
+            "type": "string"
+          },
+          "score": {
+            "title": "Score",
+            "type": "number"
+          }
+        },
+        "required": [
+          "score",
+          "level",
+          "components"
+        ],
+        "title": "ConfidenceOut",
+        "type": "object"
+      },
+      "DependencyStatus": {
+        "properties": {
+          "detail": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Detail"
+          },
+          "status": {
+            "enum": [
+              "ok",
+              "error",
+              "not_configured"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "title": "DependencyStatus",
+        "type": "object"
+      },
+      "DeploymentConfig": {
+        "additionalProperties": false,
+        "properties": {
+          "cpuLimit": {
+            "default": "1",
+            "title": "Cpulimit",
+            "type": "string"
+          },
+          "egressAllowlist": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Egressallowlist",
+            "type": "array"
+          },
+          "memoryLimit": {
+            "default": "1Gi",
+            "title": "Memorylimit",
+            "type": "string"
+          },
+          "networkPolicy": {
+            "const": "deny_all_except_allowlist",
+            "default": "deny_all_except_allowlist",
+            "title": "Networkpolicy",
+            "type": "string"
+          },
+          "runtimeClass": {
+            "default": "local",
+            "enum": [
+              "local",
+              "isolated_worker"
+            ],
+            "title": "Runtimeclass",
+            "type": "string"
+          },
+          "secretsScope": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Secretsscope"
+          },
+          "workloadIdentity": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Workloadidentity"
+          }
+        },
+        "title": "DeploymentConfig",
+        "type": "object"
+      },
+      "EvidenceOut": {
+        "properties": {
+          "bestScore": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bestscore"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "retrieved": {
+            "title": "Retrieved",
+            "type": "integer"
+          },
+          "sufficient": {
+            "title": "Sufficient",
+            "type": "boolean"
+          },
+          "threshold": {
+            "title": "Threshold",
+            "type": "number"
+          },
+          "used": {
+            "title": "Used",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "sufficient",
+          "bestScore",
+          "threshold",
+          "retrieved",
+          "used",
+          "reason"
+        ],
+        "title": "EvidenceOut",
+        "type": "object"
+      },
+      "ExecutionPolicy": {
+        "additionalProperties": false,
+        "properties": {
+          "forbidSelfApproval": {
+            "default": true,
+            "title": "Forbidselfapproval",
+            "type": "boolean"
+          },
+          "grantedScopes": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 50,
+            "title": "Grantedscopes",
+            "type": "array"
+          },
+          "maxConcurrentRuns": {
+            "default": 5,
+            "maximum": 100.0,
+            "minimum": 1.0,
+            "title": "Maxconcurrentruns",
+            "type": "integer"
+          },
+          "maxNodeVisits": {
+            "default": 3,
+            "maximum": 20.0,
+            "minimum": 1.0,
+            "title": "Maxnodevisits",
+            "type": "integer"
+          },
+          "maxRetries": {
+            "default": 2,
+            "maximum": 10.0,
+            "minimum": 0.0,
+            "title": "Maxretries",
+            "type": "integer"
+          },
+          "maxSteps": {
+            "default": 15,
+            "maximum": 200.0,
+            "minimum": 1.0,
+            "title": "Maxsteps",
+            "type": "integer"
+          },
+          "maxTokens": {
+            "default": 20000,
+            "maximum": 500000.0,
+            "minimum": 1.0,
+            "title": "Maxtokens",
+            "type": "integer"
+          },
+          "maxToolCalls": {
+            "default": 8,
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Maxtoolcalls",
+            "type": "integer"
+          },
+          "timeoutSeconds": {
+            "default": 120,
+            "maximum": 3600.0,
+            "minimum": 1.0,
+            "title": "Timeoutseconds",
+            "type": "integer"
+          }
+        },
+        "title": "ExecutionPolicy",
+        "type": "object"
+      },
+      "FileInput": {
+        "additionalProperties": false,
+        "properties": {
+          "contentBase64": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Inline content (size-capped)",
+            "title": "Contentbase64"
+          },
+          "contentType": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Contenttype"
+          },
+          "filename": {
+            "maxLength": 255,
+            "minLength": 1,
+            "title": "Filename",
+            "type": "string"
+          },
+          "storageKey": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Key in tenant object storage",
+            "title": "Storagekey"
+          }
+        },
+        "required": [
+          "filename"
+        ],
+        "title": "FileInput",
+        "type": "object"
+      },
+      "GenerateRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "assistantId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Must match X-Assistant-Id if sent",
+            "title": "Assistantid"
+          },
+          "knowledgeBaseId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Must match X-Knowledge-Base-Id if sent",
+            "title": "Knowledgebaseid"
+          },
+          "requirements": {
+            "$ref": "#/components/schemas/AgentRequirements"
+          },
+          "round": {
+            "default": 1,
+            "maximum": 10.0,
+            "minimum": 1.0,
+            "title": "Round",
+            "type": "integer"
+          },
+          "useLlmWorkflow": {
+            "default": false,
+            "title": "Usellmworkflow",
+            "type": "boolean"
+          },
+          "version": {
+            "default": 1,
+            "minimum": 1.0,
+            "title": "Version",
+            "type": "integer"
+          },
+          "workflow": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/WorkflowDefinition"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Supply a revised workflow to be validated instead of generating one"
+          },
+          "workspaceId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Must match X-Workspace-Id if sent",
+            "title": "Workspaceid"
+          }
+        },
+        "required": [
+          "requirements"
+        ],
+        "title": "GenerateRequest",
+        "type": "object"
+      },
+      "GenerateResult": {
+        "properties": {
+          "clarification": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ClarificationRequest"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "knowledge": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Knowledge"
+          },
+          "missingCapabilities": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Missingcapabilities",
+            "type": "array"
+          },
+          "notes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
+          "spec": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AgentSpecification"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "tools": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Tools",
+            "type": "array"
+          },
+          "validation": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ValidationReport"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "title": "GenerateResult",
+        "type": "object"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "HealthResponse": {
+        "properties": {
+          "environment": {
+            "title": "Environment",
+            "type": "string"
+          },
+          "service": {
+            "title": "Service",
+            "type": "string"
+          },
+          "status": {
+            "const": "ok",
+            "default": "ok",
+            "title": "Status",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "service",
+          "environment",
+          "version"
+        ],
+        "title": "HealthResponse",
+        "type": "object"
+      },
+      "HistoryTurn": {
+        "additionalProperties": false,
+        "properties": {
+          "content": {
+            "maxLength": 4000,
+            "minLength": 1,
+            "title": "Content",
+            "type": "string"
+          },
+          "role": {
+            "enum": [
+              "user",
+              "assistant"
+            ],
+            "title": "Role",
+            "type": "string"
+          }
+        },
+        "required": [
+          "role",
+          "content"
+        ],
+        "title": "HistoryTurn",
+        "type": "object"
+      },
+      "IndexApprovedRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "assistantId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Must match X-Assistant-Id if sent",
+            "title": "Assistantid"
+          },
+          "knowledgeBaseId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Must match X-Knowledge-Base-Id if sent",
+            "title": "Knowledgebaseid"
+          },
+          "qa": {
+            "$ref": "#/components/schemas/ApprovedQAInput"
+          },
+          "workspaceId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Must match X-Workspace-Id if sent",
+            "title": "Workspaceid"
+          }
+        },
+        "required": [
+          "qa"
+        ],
+        "title": "IndexApprovedRequest",
+        "type": "object"
+      },
+      "IndexApprovedResponse": {
+        "properties": {
+          "action": {
+            "enum": [
+              "indexed",
+              "replaced",
+              "unchanged",
+              "revoked",
+              "not_found"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "gapResolved": {
+            "default": false,
+            "title": "Gapresolved",
+            "type": "boolean"
+          },
+          "knowledgeVersion": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Knowledgeversion"
+          },
+          "sourceId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sourceid"
+          }
+        },
+        "required": [
+          "action",
+          "sourceId",
+          "knowledgeVersion"
+        ],
+        "title": "IndexApprovedResponse",
+        "type": "object"
+      },
+      "IngestionJobRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "assistantId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Must match X-Assistant-Id if sent",
+            "title": "Assistantid"
+          },
+          "force": {
+            "default": false,
+            "description": "Re-index even if content is unchanged",
+            "title": "Force",
+            "type": "boolean"
+          },
+          "idempotencyKey": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "minLength": 8,
+                "pattern": "^[A-Za-z0-9_\\-:.]+$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Idempotencykey"
+          },
+          "knowledgeBaseId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Must match X-Knowledge-Base-Id if sent",
+            "title": "Knowledgebaseid"
+          },
+          "sourceId": {
+            "anyOf": [
+              {
+                "pattern": "^[0-9a-fA-F]{24}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Existing source to replace; omit to register a new one",
+            "title": "Sourceid"
+          },
+          "spec": {
+            "$ref": "#/components/schemas/IngestionSpec"
+          },
+          "workspaceId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Must match X-Workspace-Id if sent",
+            "title": "Workspaceid"
+          }
+        },
+        "required": [
+          "spec"
+        ],
+        "title": "IngestionJobRequest",
+        "type": "object"
+      },
+      "IngestionJobResponse": {
+        "properties": {
+          "attempts": {
+            "default": 0,
+            "title": "Attempts",
+            "type": "integer"
+          },
+          "createdAt": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Createdat"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          },
+          "idempotentReplay": {
+            "default": false,
+            "title": "Idempotentreplay",
+            "type": "boolean"
+          },
+          "jobId": {
+            "title": "Jobid",
+            "type": "string"
+          },
+          "jobType": {
+            "$ref": "#/components/schemas/JobType"
+          },
+          "progress": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/JobProgress"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "result": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Result"
+          },
+          "sourceId": {
+            "title": "Sourceid",
+            "type": "string"
+          },
+          "sourceStatus": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SourceStatus"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "$ref": "#/components/schemas/JobStatus"
+          },
+          "updatedAt": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Updatedat"
+          }
+        },
+        "required": [
+          "jobId",
+          "sourceId",
+          "jobType",
+          "status"
+        ],
+        "title": "IngestionJobResponse",
+        "type": "object"
+      },
+      "IngestionSpec": {
+        "additionalProperties": false,
+        "description": "What to ingest. Stored on the source so it can be re-fetched on re-index.",
+        "properties": {
+          "allowedDomains": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 20,
+            "title": "Alloweddomains",
+            "type": "array"
+          },
+          "file": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FileInput"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "maxDepth": {
+            "anyOf": [
+              {
+                "maximum": 10.0,
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Maxdepth"
+          },
+          "maxPages": {
+            "anyOf": [
+              {
+                "maximum": 5000.0,
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Maxpages"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "maxLength": 300,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "qa": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ApprovedQAInput"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sourceType": {
+            "$ref": "#/components/schemas/SourceType"
+          },
+          "text": {
+            "anyOf": [
+              {
+                "maxLength": 2000000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Text"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "maxLength": 2048,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Url"
+          }
+        },
+        "required": [
+          "sourceType"
+        ],
+        "title": "IngestionSpec",
+        "type": "object"
+      },
+      "IntegrationNeed": {
+        "additionalProperties": false,
+        "properties": {
+          "capability": {
+            "default": "other",
+            "enum": [
+              "knowledge",
+              "crm",
+              "email",
+              "rest_api",
+              "other"
+            ],
+            "title": "Capability",
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 100,
+            "title": "Name",
+            "type": "string"
+          },
+          "purpose": {
+            "default": "",
+            "maxLength": 300,
+            "title": "Purpose",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "title": "IntegrationNeed",
+        "type": "object"
+      },
+      "IntentSpec": {
+        "additionalProperties": false,
+        "properties": {
+          "capability": {
+            "anyOf": [
+              {
+                "maxLength": 100,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Capability"
+          },
+          "description": {
+            "default": "",
+            "maxLength": 300,
+            "title": "Description",
+            "type": "string"
+          },
+          "examples": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 10,
+            "title": "Examples",
+            "type": "array"
+          },
+          "kind": {
+            "default": "knowledge",
+            "enum": [
+              "knowledge",
+              "action",
+              "escalate"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "name": {
+            "pattern": "^[a-z][a-z0-9_]{0,40}$",
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "title": "IntentSpec",
+        "type": "object"
+      },
+      "JobProgress": {
+        "properties": {
+          "detail": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Detail"
+          },
+          "percent": {
+            "title": "Percent",
+            "type": "integer"
+          },
+          "stage": {
+            "title": "Stage",
+            "type": "string"
+          }
+        },
+        "required": [
+          "stage",
+          "percent"
+        ],
+        "title": "JobProgress",
+        "type": "object"
+      },
+      "JobStatus": {
+        "enum": [
+          "QUEUED",
+          "RUNNING",
+          "RETRYING",
+          "SUCCEEDED",
+          "FAILED"
+        ],
+        "title": "JobStatus",
+        "type": "string"
+      },
+      "JobType": {
+        "enum": [
+          "INGEST",
+          "REINDEX",
+          "DELETE"
+        ],
+        "title": "JobType",
+        "type": "string"
+      },
+      "KnowledgeConfig": {
+        "additionalProperties": false,
+        "properties": {
+          "knowledgeBaseId": {
+            "title": "Knowledgebaseid",
+            "type": "string"
+          },
+          "mode": {
+            "anyOf": [
+              {
+                "enum": [
+                  "vector",
+                  "keyword",
+                  "hybrid"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mode"
+          },
+          "pinKnowledgeVersion": {
+            "default": true,
+            "title": "Pinknowledgeversion",
+            "type": "boolean"
+          },
+          "topK": {
+            "default": 6,
+            "maximum": 20.0,
+            "minimum": 1.0,
+            "title": "Topk",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "knowledgeBaseId"
+        ],
+        "title": "KnowledgeConfig",
+        "type": "object"
+      },
+      "KnowledgeGapOut": {
+        "properties": {
+          "deduplicated": {
+            "default": false,
+            "title": "Deduplicated",
+            "type": "boolean"
+          },
+          "detected": {
+            "title": "Detected",
+            "type": "boolean"
+          },
+          "gapId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gapid"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          },
+          "reportedToBackend": {
+            "default": false,
+            "title": "Reportedtobackend",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "detected"
+        ],
+        "title": "KnowledgeGapOut",
+        "type": "object"
+      },
+      "LiveResponse": {
+        "properties": {
+          "status": {
+            "const": "alive",
+            "default": "alive",
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "title": "LiveResponse",
+        "type": "object"
+      },
+      "MemoryConfig": {
+        "additionalProperties": false,
+        "properties": {
+          "retentionDays": {
+            "default": 30,
+            "maximum": 365.0,
+            "minimum": 1.0,
+            "title": "Retentiondays",
+            "type": "integer"
+          },
+          "summarize": {
+            "default": false,
+            "title": "Summarize",
+            "type": "boolean"
+          },
+          "summarizeAfterTurns": {
+            "default": 12,
+            "maximum": 100.0,
+            "minimum": 4.0,
+            "title": "Summarizeafterturns",
+            "type": "integer"
+          },
+          "windowTurns": {
+            "default": 8,
+            "maximum": 50.0,
+            "minimum": 0.0,
+            "title": "Windowturns",
+            "type": "integer"
+          }
+        },
+        "title": "MemoryConfig",
+        "type": "object"
+      },
+      "ModelConfig": {
+        "additionalProperties": false,
+        "properties": {
+          "maxOutputTokens": {
+            "default": 700,
+            "maximum": 8192.0,
+            "minimum": 16.0,
+            "title": "Maxoutputtokens",
+            "type": "integer"
+          },
+          "model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model"
+          },
+          "provider": {
+            "const": "gemini",
+            "default": "gemini",
+            "title": "Provider",
+            "type": "string"
+          },
+          "temperature": {
+            "default": 0.1,
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Temperature",
+            "type": "number"
+          }
+        },
+        "title": "ModelConfig",
+        "type": "object"
+      },
+      "NodeType": {
+        "enum": [
+          "input_validation",
+          "intent_classifier",
+          "slot_collection",
+          "llm_reasoning",
+          "planner",
+          "router",
+          "rag",
+          "tool",
+          "memory_retrieval",
+          "state_update",
+          "human_approval",
+          "output_validation",
+          "response",
+          "human_escalation",
+          "error_handler",
+          "subgraph",
+          "terminal"
+        ],
+        "title": "NodeType",
+        "type": "string"
+      },
+      "Predicate": {
+        "additionalProperties": false,
+        "properties": {
+          "field": {
+            "title": "Field",
+            "type": "string"
+          },
+          "op": {
+            "enum": [
+              "eq",
+              "neq",
+              "in",
+              "not_in",
+              "gt",
+              "gte",
+              "lt",
+              "lte",
+              "exists",
+              "not_exists",
+              "contains",
+              "truthy",
+              "falsy"
+            ],
+            "title": "Op",
+            "type": "string"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "items": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "boolean"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          }
+        },
+        "required": [
+          "field",
+          "op"
+        ],
+        "title": "Predicate",
+        "type": "object"
+      },
+      "RagQueryRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "assistantId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Must match X-Assistant-Id if sent",
+            "title": "Assistantid"
+          },
+          "history": {
+            "items": {
+              "$ref": "#/components/schemas/HistoryTurn"
+            },
+            "maxItems": 20,
+            "title": "History",
+            "type": "array"
+          },
+          "knowledgeBaseId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Must match X-Knowledge-Base-Id if sent",
+            "title": "Knowledgebaseid"
+          },
+          "minScore": {
+            "anyOf": [
+              {
+                "maximum": 1.0,
+                "minimum": -1.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Minscore"
+          },
+          "mode": {
+            "anyOf": [
+              {
+                "enum": [
+                  "vector",
+                  "keyword",
+                  "hybrid"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mode"
+          },
+          "question": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Question",
+            "type": "string"
+          },
+          "topK": {
+            "anyOf": [
+              {
+                "maximum": 20.0,
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Topk"
+          },
+          "workspaceId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Must match X-Workspace-Id if sent",
+            "title": "Workspaceid"
+          }
+        },
+        "required": [
+          "question"
+        ],
+        "title": "RagQueryRequest",
+        "type": "object"
+      },
+      "RagQueryResponse": {
+        "properties": {
+          "answer": {
+            "title": "Answer",
+            "type": "string"
+          },
+          "citations": {
+            "items": {
+              "$ref": "#/components/schemas/Citation"
+            },
+            "title": "Citations",
+            "type": "array"
+          },
+          "confidence": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ConfidenceOut"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null when no answer was generated"
+          },
+          "evidence": {
+            "$ref": "#/components/schemas/EvidenceOut"
+          },
+          "knowledgeGap": {
+            "$ref": "#/components/schemas/KnowledgeGapOut"
+          },
+          "knowledgeVersion": {
+            "title": "Knowledgeversion",
+            "type": "integer"
+          },
+          "latencyBreakdownMs": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "title": "Latencybreakdownms",
+            "type": "object"
+          },
+          "latencyMs": {
+            "title": "Latencyms",
+            "type": "number"
+          },
+          "model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model"
+          },
+          "status": {
+            "enum": [
+              "answered",
+              "insufficient_evidence"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "tokenUsage": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TokenUsage"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null when the provider did not report usage"
+          }
+        },
+        "required": [
+          "answer",
+          "status",
+          "citations",
+          "evidence",
+          "knowledgeGap",
+          "knowledgeVersion",
+          "latencyMs",
+          "latencyBreakdownMs"
+        ],
+        "title": "RagQueryResponse",
+        "type": "object"
+      },
+      "ReadyResponse": {
+        "properties": {
+          "dependencies": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/DependencyStatus"
+            },
+            "title": "Dependencies",
+            "type": "object"
+          },
+          "status": {
+            "enum": [
+              "ready",
+              "not_ready"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "dependencies"
+        ],
+        "title": "ReadyResponse",
+        "type": "object"
+      },
+      "ReindexRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "assistantId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Must match X-Assistant-Id if sent",
+            "title": "Assistantid"
+          },
+          "idempotencyKey": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "minLength": 8,
+                "pattern": "^[A-Za-z0-9_\\-:.]+$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Idempotencykey"
+          },
+          "knowledgeBaseId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Must match X-Knowledge-Base-Id if sent",
+            "title": "Knowledgebaseid"
+          },
+          "refetch": {
+            "default": false,
+            "description": "Re-fetch/re-parse the original source instead of re-embedding stored chunks",
+            "title": "Refetch",
+            "type": "boolean"
+          },
+          "sourceId": {
+            "pattern": "^[0-9a-fA-F]{24}$",
+            "title": "Sourceid",
+            "type": "string"
+          },
+          "workspaceId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Must match X-Workspace-Id if sent",
+            "title": "Workspaceid"
+          }
+        },
+        "required": [
+          "sourceId"
+        ],
+        "title": "ReindexRequest",
+        "type": "object"
+      },
+      "ResumeRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "approvalId": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Approvalid"
+          },
+          "assistantId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Must match X-Assistant-Id if sent",
+            "title": "Assistantid"
+          },
+          "decision": {
+            "anyOf": [
+              {
+                "enum": [
+                  "approved",
+                  "denied"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decision"
+          },
+          "knowledgeBaseId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Must match X-Knowledge-Base-Id if sent",
+            "title": "Knowledgebaseid"
+          },
+          "recover": {
+            "default": false,
+            "description": "Recover a stale RUNNING run from its last checkpoint instead of resuming an approval",
+            "title": "Recover",
+            "type": "boolean"
+          },
+          "reviewedBy": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reviewedby"
+          },
+          "stream": {
+            "default": false,
+            "title": "Stream",
+            "type": "boolean"
+          },
+          "workspaceId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Must match X-Workspace-Id if sent",
+            "title": "Workspaceid"
+          }
+        },
+        "title": "ResumeRequest",
+        "type": "object"
+      },
+      "RetrieveRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "assistantId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Must match X-Assistant-Id if sent",
+            "title": "Assistantid"
+          },
+          "knowledgeBaseId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Must match X-Knowledge-Base-Id if sent",
+            "title": "Knowledgebaseid"
+          },
+          "minScore": {
+            "anyOf": [
+              {
+                "maximum": 1.0,
+                "minimum": -1.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Minscore"
+          },
+          "mode": {
+            "anyOf": [
+              {
+                "enum": [
+                  "vector",
+                  "keyword",
+                  "hybrid"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mode"
+          },
+          "query": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Query",
+            "type": "string"
+          },
+          "topK": {
+            "anyOf": [
+              {
+                "maximum": 20.0,
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Topk"
+          },
+          "workspaceId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Must match X-Workspace-Id if sent",
+            "title": "Workspaceid"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "title": "RetrieveRequest",
+        "type": "object"
+      },
+      "RetrieveResponse": {
+        "properties": {
+          "evidence": {
+            "$ref": "#/components/schemas/EvidenceOut"
+          },
+          "knowledgeVersion": {
+            "title": "Knowledgeversion",
+            "type": "integer"
+          },
+          "latencyMs": {
+            "title": "Latencyms",
+            "type": "number"
+          },
+          "mode": {
+            "title": "Mode",
+            "type": "string"
+          },
+          "passages": {
+            "items": {
+              "$ref": "#/components/schemas/RetrievedPassage"
+            },
+            "title": "Passages",
+            "type": "array"
+          }
+        },
+        "required": [
+          "passages",
+          "evidence",
+          "mode",
+          "knowledgeVersion",
+          "latencyMs"
+        ],
+        "title": "RetrieveResponse",
+        "type": "object"
+      },
+      "RetrievedPassage": {
+        "properties": {
+          "chunkId": {
+            "title": "Chunkid",
+            "type": "string"
+          },
+          "documentId": {
+            "title": "Documentid",
+            "type": "string"
+          },
+          "fusedScore": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fusedscore"
+          },
+          "headings": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Headings",
+            "type": "array"
+          },
+          "lexicalScore": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lexicalscore"
+          },
+          "pageNumber": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pagenumber"
+          },
+          "rerankScore": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rerankscore"
+          },
+          "retrievedBy": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Retrievedby",
+            "type": "array"
+          },
+          "similarity": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Similarity"
+          },
+          "sourceId": {
+            "title": "Sourceid",
+            "type": "string"
+          },
+          "sourceUrl": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sourceurl"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          }
+        },
+        "required": [
+          "chunkId",
+          "documentId",
+          "sourceId",
+          "text"
+        ],
+        "title": "RetrievedPassage",
+        "type": "object"
+      },
+      "RetryPolicy": {
+        "additionalProperties": false,
+        "properties": {
+          "backoffSeconds": {
+            "default": 0.5,
+            "maximum": 30.0,
+            "minimum": 0.0,
+            "title": "Backoffseconds",
+            "type": "number"
+          },
+          "maxAttempts": {
+            "default": 1,
+            "maximum": 5.0,
+            "minimum": 1.0,
+            "title": "Maxattempts",
+            "type": "integer"
+          },
+          "retryOn": {
+            "items": {
+              "enum": [
+                "transient",
+                "timeout"
+              ],
+              "type": "string"
+            },
+            "title": "Retryon",
+            "type": "array"
+          }
+        },
+        "title": "RetryPolicy",
+        "type": "object"
+      },
+      "RiskLevel": {
+        "enum": [
+          "low",
+          "medium",
+          "high"
+        ],
+        "title": "RiskLevel",
+        "type": "string"
+      },
+      "RunMessage": {
+        "additionalProperties": false,
+        "properties": {
+          "content": {
+            "maxLength": 8000,
+            "minLength": 1,
+            "title": "Content",
+            "type": "string"
+          },
+          "role": {
+            "enum": [
+              "user",
+              "assistant"
+            ],
+            "title": "Role",
+            "type": "string"
+          }
+        },
+        "required": [
+          "role",
+          "content"
+        ],
+        "title": "RunMessage",
+        "type": "object"
+      },
+      "RunRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "assistantId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Must match X-Assistant-Id if sent",
+            "title": "Assistantid"
+          },
+          "conversationId": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_\\-:.]+$",
+            "title": "Conversationid",
+            "type": "string"
+          },
+          "knowledgeBaseId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Must match X-Knowledge-Base-Id if sent",
+            "title": "Knowledgebaseid"
+          },
+          "messages": {
+            "items": {
+              "$ref": "#/components/schemas/RunMessage"
+            },
+            "maxItems": 40,
+            "minItems": 1,
+            "title": "Messages",
+            "type": "array"
+          },
+          "requestedBy": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "End-user/actor id (used for the no-self-approval rule)",
+            "title": "Requestedby"
+          },
+          "version": {
+            "anyOf": [
+              {
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Must equal the ACTIVE deployment version if given",
+            "title": "Version"
+          },
+          "workspaceId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Must match X-Workspace-Id if sent",
+            "title": "Workspaceid"
+          }
+        },
+        "required": [
+          "conversationId",
+          "messages"
+        ],
+        "title": "RunRequest",
+        "type": "object"
+      },
+      "RunResult": {
+        "properties": {
+          "agentVersion": {
+            "default": 0,
+            "title": "Agentversion",
+            "type": "integer"
+          },
+          "citations": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Citations",
+            "type": "array"
+          },
+          "errorCode": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Errorcode"
+          },
+          "escalated": {
+            "default": false,
+            "title": "Escalated",
+            "type": "boolean"
+          },
+          "events": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Events",
+            "type": "array"
+          },
+          "intent": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Intent"
+          },
+          "knowledgeVersion": {
+            "default": 0,
+            "title": "Knowledgeversion",
+            "type": "integer"
+          },
+          "needsInput": {
+            "default": false,
+            "title": "Needsinput",
+            "type": "boolean"
+          },
+          "pendingApproval": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pendingapproval"
+          },
+          "response": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Response"
+          },
+          "runId": {
+            "title": "Runid",
+            "type": "string"
+          },
+          "sandbox": {
+            "default": false,
+            "title": "Sandbox",
+            "type": "boolean"
+          },
+          "status": {
+            "$ref": "#/components/schemas/RunStatus"
+          },
+          "stepCount": {
+            "default": 0,
+            "title": "Stepcount",
+            "type": "integer"
+          },
+          "toolCallCount": {
+            "default": 0,
+            "title": "Toolcallcount",
+            "type": "integer"
+          },
+          "usage": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Usage",
+            "type": "object"
+          }
+        },
+        "required": [
+          "runId",
+          "status"
+        ],
+        "title": "RunResult",
+        "type": "object"
+      },
+      "RunStatus": {
+        "enum": [
+          "RUNNING",
+          "APPROVAL_REQUIRED",
+          "COMPLETED",
+          "FAILED",
+          "CANCELLED"
+        ],
+        "title": "RunStatus",
+        "type": "string"
+      },
+      "SlotSpec": {
+        "additionalProperties": false,
+        "properties": {
+          "consent": {
+            "default": false,
+            "title": "Consent",
+            "type": "boolean"
+          },
+          "description": {
+            "default": "",
+            "maxLength": 200,
+            "title": "Description",
+            "type": "string"
+          },
+          "enum": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Enum"
+          },
+          "forIntents": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 15,
+            "title": "Forintents",
+            "type": "array"
+          },
+          "name": {
+            "pattern": "^[a-z][a-z0-9_]{0,40}$",
+            "title": "Name",
+            "type": "string"
+          },
+          "pattern": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pattern"
+          },
+          "question": {
+            "anyOf": [
+              {
+                "maxLength": 300,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Question"
+          },
+          "required": {
+            "default": true,
+            "title": "Required",
+            "type": "boolean"
+          },
+          "type": {
+            "default": "string",
+            "enum": [
+              "string",
+              "email",
+              "phone",
+              "integer",
+              "boolean",
+              "enum",
+              "order_id"
+            ],
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "title": "SlotSpec",
+        "type": "object"
+      },
+      "SourceStatus": {
+        "enum": [
+          "REGISTERED",
+          "PROCESSING",
+          "READY",
+          "FAILED"
+        ],
+        "title": "SourceStatus",
+        "type": "string"
+      },
+      "SourceType": {
+        "enum": [
+          "website_url",
+          "website_crawl",
+          "sitemap",
+          "file",
+          "raw_text",
+          "approved_qa"
+        ],
+        "title": "SourceType",
+        "type": "string"
+      },
+      "SpecRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "assistantId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Must match X-Assistant-Id if sent",
+            "title": "Assistantid"
+          },
+          "knowledgeBaseId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Must match X-Knowledge-Base-Id if sent",
+            "title": "Knowledgebaseid"
+          },
+          "spec": {
+            "$ref": "#/components/schemas/AgentSpecification"
+          },
+          "workspaceId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Must match X-Workspace-Id if sent",
+            "title": "Workspaceid"
+          }
+        },
+        "required": [
+          "spec"
+        ],
+        "title": "SpecRequest",
+        "type": "object"
+      },
+      "SubgraphDefinition": {
+        "additionalProperties": false,
+        "properties": {
+          "description": {
+            "default": "",
+            "maxLength": 300,
+            "title": "Description",
+            "type": "string"
+          },
+          "edges": {
+            "items": {
+              "$ref": "#/components/schemas/WorkflowEdge"
+            },
+            "title": "Edges",
+            "type": "array"
+          },
+          "entryPoint": {
+            "title": "Entrypoint",
+            "type": "string"
+          },
+          "id": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_\\-]{0,63}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "inputSchema": {
+            "additionalProperties": true,
+            "title": "Inputschema",
+            "type": "object"
+          },
+          "maxSteps": {
+            "default": 10,
+            "maximum": 100.0,
+            "minimum": 1.0,
+            "title": "Maxsteps",
+            "type": "integer"
+          },
+          "nodes": {
+            "items": {
+              "$ref": "#/components/schemas/WorkflowNode"
+            },
+            "title": "Nodes",
+            "type": "array"
+          },
+          "outputSchema": {
+            "additionalProperties": true,
+            "title": "Outputschema",
+            "type": "object"
+          },
+          "permittedToolIds": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Permittedtoolids",
+            "type": "array"
+          },
+          "timeoutSeconds": {
+            "default": 30,
+            "maximum": 300.0,
+            "minimum": 1.0,
+            "title": "Timeoutseconds",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "entryPoint",
+          "nodes"
+        ],
+        "title": "SubgraphDefinition",
+        "type": "object"
+      },
+      "TestCaseResult": {
+        "additionalProperties": false,
+        "properties": {
+          "failures": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Failures",
+            "type": "array"
+          },
+          "intent": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Intent"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "passed": {
+            "title": "Passed",
+            "type": "boolean"
+          },
+          "response": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Response"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "steps": {
+            "default": 0,
+            "title": "Steps",
+            "type": "integer"
+          },
+          "toolsCalled": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Toolscalled",
+            "type": "array"
+          }
+        },
+        "required": [
+          "name",
+          "passed",
+          "status"
+        ],
+        "title": "TestCaseResult",
+        "type": "object"
+      },
+      "TestReport": {
+        "properties": {
+          "notes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
+          "passed": {
+            "title": "Passed",
+            "type": "boolean"
+          },
+          "results": {
+            "items": {
+              "$ref": "#/components/schemas/TestCaseResult"
+            },
+            "title": "Results",
+            "type": "array"
+          },
+          "spec": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AgentSpecification"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "specHash": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Spechash"
+          },
+          "status": {
+            "$ref": "#/components/schemas/AgentStatus"
+          }
+        },
+        "required": [
+          "passed",
+          "status",
+          "results"
+        ],
+        "title": "TestReport",
+        "type": "object"
+      },
+      "TestRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "assistantId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Must match X-Assistant-Id if sent",
+            "title": "Assistantid"
+          },
+          "cases": {
+            "items": {
+              "$ref": "#/components/schemas/AgentTestCase"
+            },
+            "maxItems": 25,
+            "minItems": 1,
+            "title": "Cases",
+            "type": "array"
+          },
+          "knowledgeBaseId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Must match X-Knowledge-Base-Id if sent",
+            "title": "Knowledgebaseid"
+          },
+          "spec": {
+            "$ref": "#/components/schemas/AgentSpecification"
+          },
+          "workspaceId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Must match X-Workspace-Id if sent",
+            "title": "Workspaceid"
+          }
+        },
+        "required": [
+          "spec",
+          "cases"
+        ],
+        "title": "TestRequest",
+        "type": "object"
+      },
+      "TokenUsage": {
+        "properties": {
+          "completionTokens": {
+            "title": "Completiontokens",
+            "type": "integer"
+          },
+          "promptTokens": {
+            "title": "Prompttokens",
+            "type": "integer"
+          },
+          "totalTokens": {
+            "title": "Totaltokens",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "promptTokens",
+          "completionTokens",
+          "totalTokens"
+        ],
+        "title": "TokenUsage",
+        "type": "object"
+      },
+      "ToolDefinition": {
+        "additionalProperties": false,
+        "properties": {
+          "adapterType": {
+            "enum": [
+              "rag",
+              "crm",
+              "email",
+              "rest_api"
+            ],
+            "title": "Adaptertype",
+            "type": "string"
+          },
+          "config": {
+            "additionalProperties": true,
+            "title": "Config",
+            "type": "object"
+          },
+          "credentialRef": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Credentialref"
+          },
+          "description": {
+            "maxLength": 500,
+            "title": "Description",
+            "type": "string"
+          },
+          "enabled": {
+            "default": true,
+            "title": "Enabled",
+            "type": "boolean"
+          },
+          "inputSchema": {
+            "additionalProperties": true,
+            "title": "Inputschema",
+            "type": "object"
+          },
+          "name": {
+            "maxLength": 100,
+            "title": "Name",
+            "type": "string"
+          },
+          "operation": {
+            "default": "default",
+            "maxLength": 60,
+            "title": "Operation",
+            "type": "string"
+          },
+          "outputSchema": {
+            "additionalProperties": true,
+            "title": "Outputschema",
+            "type": "object"
+          },
+          "requiredScopes": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 20,
+            "title": "Requiredscopes",
+            "type": "array"
+          },
+          "requiresApproval": {
+            "default": false,
+            "title": "Requiresapproval",
+            "type": "boolean"
+          },
+          "retryPolicy": {
+            "$ref": "#/components/schemas/RetryPolicy"
+          },
+          "riskLevel": {
+            "$ref": "#/components/schemas/RiskLevel",
+            "default": "low"
+          },
+          "sandboxResponse": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sandboxresponse"
+          },
+          "sideEffects": {
+            "default": false,
+            "title": "Sideeffects",
+            "type": "boolean"
+          },
+          "supportsIdempotencyKey": {
+            "default": false,
+            "title": "Supportsidempotencykey",
+            "type": "boolean"
+          },
+          "timeoutSeconds": {
+            "default": 15,
+            "maximum": 120.0,
+            "minimum": 1.0,
+            "title": "Timeoutseconds",
+            "type": "integer"
+          },
+          "toolId": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_\\-]{0,63}$",
+            "title": "Toolid",
+            "type": "string"
+          },
+          "workspaceId": {
+            "title": "Workspaceid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "toolId",
+          "workspaceId",
+          "name",
+          "description",
+          "adapterType"
+        ],
+        "title": "ToolDefinition",
+        "type": "object"
+      },
+      "ToolValidateRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "assistantId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Must match X-Assistant-Id if sent",
+            "title": "Assistantid"
+          },
+          "knowledgeBaseId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Must match X-Knowledge-Base-Id if sent",
+            "title": "Knowledgebaseid"
+          },
+          "sampleArguments": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Samplearguments"
+          },
+          "tool": {
+            "$ref": "#/components/schemas/ToolDefinition"
+          },
+          "workspaceId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Must match X-Workspace-Id if sent",
+            "title": "Workspaceid"
+          }
+        },
+        "required": [
+          "tool"
+        ],
+        "title": "ToolValidateRequest",
+        "type": "object"
+      },
+      "ValidateResponse": {
+        "properties": {
+          "spec": {
+            "$ref": "#/components/schemas/AgentSpecification"
+          },
+          "validation": {
+            "additionalProperties": true,
+            "title": "Validation",
+            "type": "object"
+          }
+        },
+        "required": [
+          "spec",
+          "validation"
+        ],
+        "title": "ValidateResponse",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "ctx": {
+            "title": "Context",
+            "type": "object"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      },
+      "ValidationIssue": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "nodeId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nodeid"
+          },
+          "severity": {
+            "default": "error",
+            "enum": [
+              "error",
+              "warning"
+            ],
+            "title": "Severity",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message"
+        ],
+        "title": "ValidationIssue",
+        "type": "object"
+      },
+      "ValidationReport": {
+        "additionalProperties": false,
+        "properties": {
+          "checks": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Checks",
+            "type": "array"
+          },
+          "errors": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationIssue"
+            },
+            "title": "Errors",
+            "type": "array"
+          },
+          "valid": {
+            "title": "Valid",
+            "type": "boolean"
+          },
+          "warnings": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationIssue"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "valid"
+        ],
+        "title": "ValidationReport",
+        "type": "object"
+      },
+      "WorkflowCondition": {
+        "additionalProperties": false,
+        "description": "`all` predicates AND-ed, `any` predicates OR-ed; both may be present (all AND any).",
+        "properties": {
+          "all": {
+            "items": {
+              "$ref": "#/components/schemas/Predicate"
+            },
+            "maxItems": 8,
+            "title": "All",
+            "type": "array"
+          },
+          "any": {
+            "items": {
+              "$ref": "#/components/schemas/Predicate"
+            },
+            "maxItems": 8,
+            "title": "Any",
+            "type": "array"
+          }
+        },
+        "title": "WorkflowCondition",
+        "type": "object"
+      },
+      "WorkflowDefinition": {
+        "additionalProperties": false,
+        "properties": {
+          "approvalGates": {
+            "items": {
+              "$ref": "#/components/schemas/ApprovalGate"
+            },
+            "maxItems": 20,
+            "title": "Approvalgates",
+            "type": "array"
+          },
+          "edges": {
+            "items": {
+              "$ref": "#/components/schemas/WorkflowEdge"
+            },
+            "maxItems": 200,
+            "title": "Edges",
+            "type": "array"
+          },
+          "entryPoint": {
+            "title": "Entrypoint",
+            "type": "string"
+          },
+          "fallbackNode": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fallbacknode"
+          },
+          "nodes": {
+            "items": {
+              "$ref": "#/components/schemas/WorkflowNode"
+            },
+            "maxItems": 60,
+            "minItems": 1,
+            "title": "Nodes",
+            "type": "array"
+          },
+          "subgraphs": {
+            "items": {
+              "$ref": "#/components/schemas/SubgraphDefinition"
+            },
+            "maxItems": 10,
+            "title": "Subgraphs",
+            "type": "array"
+          },
+          "terminationConditions": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 10,
+            "title": "Terminationconditions",
+            "type": "array"
+          }
+        },
+        "required": [
+          "entryPoint",
+          "nodes"
+        ],
+        "title": "WorkflowDefinition",
+        "type": "object"
+      },
+      "WorkflowEdge": {
+        "additionalProperties": false,
+        "properties": {
+          "condition": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/WorkflowCondition"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "default": {
+            "default": false,
+            "title": "Default",
+            "type": "boolean"
+          },
+          "label": {
+            "anyOf": [
+              {
+                "maxLength": 100,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Label"
+          },
+          "source": {
+            "title": "Source",
+            "type": "string"
+          },
+          "target": {
+            "title": "Target",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source",
+          "target"
+        ],
+        "title": "WorkflowEdge",
+        "type": "object"
+      },
+      "WorkflowNode": {
+        "additionalProperties": false,
+        "properties": {
+          "config": {
+            "additionalProperties": true,
+            "title": "Config",
+            "type": "object"
+          },
+          "description": {
+            "default": "",
+            "maxLength": 300,
+            "title": "Description",
+            "type": "string"
+          },
+          "id": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_\\-]{0,63}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "inputMapping": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Inputmapping",
+            "type": "object"
+          },
+          "maxVisits": {
+            "anyOf": [
+              {
+                "maximum": 20.0,
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Maxvisits"
+          },
+          "onError": {
+            "anyOf": [
+              {
+                "pattern": "^[A-Za-z][A-Za-z0-9_\\-]{0,63}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Onerror"
+          },
+          "outputMapping": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Outputmapping",
+            "type": "object"
+          },
+          "retry": {
+            "$ref": "#/components/schemas/RetryPolicy"
+          },
+          "subgraphId": {
+            "anyOf": [
+              {
+                "pattern": "^[A-Za-z][A-Za-z0-9_\\-]{0,63}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Subgraphid"
+          },
+          "terminalStatus": {
+            "anyOf": [
+              {
+                "enum": [
+                  "COMPLETED",
+                  "FAILED"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Terminalstatus"
+          },
+          "timeoutSeconds": {
+            "default": 30,
+            "maximum": 300.0,
+            "minimum": 1.0,
+            "title": "Timeoutseconds",
+            "type": "integer"
+          },
+          "toolId": {
+            "anyOf": [
+              {
+                "maxLength": 100,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Toolid"
+          },
+          "type": {
+            "$ref": "#/components/schemas/NodeType"
+          }
+        },
+        "required": [
+          "id",
+          "type"
+        ],
+        "title": "WorkflowNode",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "description": "Private AI microservice for RAGBOT. Called only by RAGBOT_BE.",
+    "title": "RAGBOT_AI",
+    "version": "0.1.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/health": {
+      "get": {
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Service info",
+        "tags": [
+          "health"
+        ]
+      }
+    },
+    "/health/live": {
+      "get": {
+        "operationId": "live_health_live_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LiveResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Liveness probe",
+        "tags": [
+          "health"
+        ]
+      }
+    },
+    "/health/ready": {
+      "get": {
+        "operationId": "ready_health_ready_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReadyResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReadyResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "Readiness probe (MongoDB, Redis, object storage)",
+        "tags": [
+          "health"
+        ]
+      }
+    },
+    "/internal/agents/analyze": {
+      "post": {
+        "operationId": "analyze_internal_agents_analyze_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Internal-Service-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Internal-Service-Token"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Workspace-Id",
+            "required": true,
+            "schema": {
+              "title": "X-Workspace-Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Assistant-Id",
+            "required": true,
+            "schema": {
+              "title": "X-Assistant-Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Knowledge-Base-Id",
+            "required": true,
+            "schema": {
+              "title": "X-Knowledge-Base-Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnalyzeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalysisResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Natural-language requirements -> structured requirements (+ clarification questions)",
+        "tags": [
+          "agents"
+        ]
+      }
+    },
+    "/internal/agents/build": {
+      "post": {
+        "operationId": "build_internal_agents_build_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Internal-Service-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Internal-Service-Token"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Workspace-Id",
+            "required": true,
+            "schema": {
+              "title": "X-Workspace-Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Assistant-Id",
+            "required": true,
+            "schema": {
+              "title": "X-Assistant-Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Knowledge-Base-Id",
+            "required": true,
+            "schema": {
+              "title": "X-Knowledge-Base-Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SpecRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Build Internal Agents Build Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Compile a validated specification (smoke build)",
+        "tags": [
+          "agents"
+        ]
+      }
+    },
+    "/internal/agents/clarify": {
+      "post": {
+        "operationId": "clarify_internal_agents_clarify_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Internal-Service-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Internal-Service-Token"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Workspace-Id",
+            "required": true,
+            "schema": {
+              "title": "X-Workspace-Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Assistant-Id",
+            "required": true,
+            "schema": {
+              "title": "X-Assistant-Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Knowledge-Base-Id",
+            "required": true,
+            "schema": {
+              "title": "X-Knowledge-Base-Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ClarifyRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalysisResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Apply clarification answers; returns more questions or READY",
+        "tags": [
+          "agents"
+        ]
+      }
+    },
+    "/internal/agents/generate": {
+      "post": {
+        "operationId": "generate_internal_agents_generate_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Internal-Service-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Internal-Service-Token"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Workspace-Id",
+            "required": true,
+            "schema": {
+              "title": "X-Workspace-Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Assistant-Id",
+            "required": true,
+            "schema": {
+              "title": "X-Assistant-Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Knowledge-Base-Id",
+            "required": true,
+            "schema": {
+              "title": "X-Knowledge-Base-Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GenerateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GenerateResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Resolve knowledge + tools, generate workflow and a DRAFT/VALIDATED specification",
+        "tags": [
+          "agents"
+        ]
+      }
+    },
+    "/internal/agents/prepare-deployment": {
+      "post": {
+        "operationId": "prepare_deployment_internal_agents_prepare_deployment_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Internal-Service-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Internal-Service-Token"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Workspace-Id",
+            "required": true,
+            "schema": {
+              "title": "X-Workspace-Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Assistant-Id",
+            "required": true,
+            "schema": {
+              "title": "X-Assistant-Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Knowledge-Base-Id",
+            "required": true,
+            "schema": {
+              "title": "X-Knowledge-Base-Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SpecRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Prepare Deployment Internal Agents Prepare Deployment Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Deployment configuration for a TESTED specification (does not deploy)",
+        "tags": [
+          "agents"
+        ]
+      }
+    },
+    "/internal/agents/run": {
+      "post": {
+        "operationId": "run_internal_agents_run_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Internal-Service-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Internal-Service-Token"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Workspace-Id",
+            "required": true,
+            "schema": {
+              "title": "X-Workspace-Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Assistant-Id",
+            "required": true,
+            "schema": {
+              "title": "X-Assistant-Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Knowledge-Base-Id",
+            "required": true,
+            "schema": {
+              "title": "X-Knowledge-Base-Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RunRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Run the ACTIVE published agent for this assistant",
+        "tags": [
+          "agents"
+        ]
+      }
+    },
+    "/internal/agents/run/stream": {
+      "post": {
+        "operationId": "run_stream_internal_agents_run_stream_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Internal-Service-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Internal-Service-Token"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Workspace-Id",
+            "required": true,
+            "schema": {
+              "title": "X-Workspace-Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Assistant-Id",
+            "required": true,
+            "schema": {
+              "title": "X-Assistant-Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Knowledge-Base-Id",
+            "required": true,
+            "schema": {
+              "title": "X-Knowledge-Base-Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RunRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "text/event-stream": {}
+            },
+            "description": "run_started, node_started, retrieval_completed, tool_started, tool_completed, approval_required, response_delta, run_completed | run_failed | run_cancelled. Reconnect: GET /runs/{runId}?afterSeq=n"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Run with Server-Sent Events",
+        "tags": [
+          "agents"
+        ]
+      }
+    },
+    "/internal/agents/runs/{runId}": {
+      "get": {
+        "operationId": "get_run_internal_agents_runs__runId__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "runId",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9a-fA-F]{24}$",
+              "title": "Runid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "afterSeq",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "minimum": 0,
+              "title": "Afterseq",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Internal-Service-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Internal-Service-Token"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Workspace-Id",
+            "required": true,
+            "schema": {
+              "title": "X-Workspace-Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Assistant-Id",
+            "required": true,
+            "schema": {
+              "title": "X-Assistant-Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Knowledge-Base-Id",
+            "required": true,
+            "schema": {
+              "title": "X-Knowledge-Base-Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Run status (poll / recover after a dropped stream)",
+        "tags": [
+          "agents"
+        ]
+      }
+    },
+    "/internal/agents/runs/{runId}/cancel": {
+      "post": {
+        "operationId": "cancel_internal_agents_runs__runId__cancel_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "runId",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9a-fA-F]{24}$",
+              "title": "Runid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Internal-Service-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Internal-Service-Token"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Workspace-Id",
+            "required": true,
+            "schema": {
+              "title": "X-Workspace-Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Assistant-Id",
+            "required": true,
+            "schema": {
+              "title": "X-Assistant-Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Knowledge-Base-Id",
+            "required": true,
+            "schema": {
+              "title": "X-Knowledge-Base-Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Cancel a run (revokes a pending approval)",
+        "tags": [
+          "agents"
+        ]
+      }
+    },
+    "/internal/agents/runs/{runId}/resume": {
+      "post": {
+        "operationId": "resume_internal_agents_runs__runId__resume_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "runId",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9a-fA-F]{24}$",
+              "title": "Runid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Internal-Service-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Internal-Service-Token"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Workspace-Id",
+            "required": true,
+            "schema": {
+              "title": "X-Workspace-Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Assistant-Id",
+            "required": true,
+            "schema": {
+              "title": "X-Assistant-Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Knowledge-Base-Id",
+            "required": true,
+            "schema": {
+              "title": "X-Knowledge-Base-Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResumeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunResult"
+                }
+              },
+              "text/event-stream": {}
+            },
+            "description": "When `stream=true` the body is an SSE stream"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Resume after an approval decision (or recover a stale run)",
+        "tags": [
+          "agents"
+        ]
+      }
+    },
+    "/internal/agents/test": {
+      "post": {
+        "operationId": "test_internal_agents_test_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Internal-Service-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Internal-Service-Token"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Workspace-Id",
+            "required": true,
+            "schema": {
+              "title": "X-Workspace-Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Assistant-Id",
+            "required": true,
+            "schema": {
+              "title": "X-Assistant-Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Knowledge-Base-Id",
+            "required": true,
+            "schema": {
+              "title": "X-Knowledge-Base-Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TestRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TestReport"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Sandbox test run (mock/dry-run tools; never real side effects)",
+        "tags": [
+          "agents"
+        ]
+      }
+    },
+    "/internal/agents/validate": {
+      "post": {
+        "operationId": "validate_internal_agents_validate_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Internal-Service-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Internal-Service-Token"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Workspace-Id",
+            "required": true,
+            "schema": {
+              "title": "X-Workspace-Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Assistant-Id",
+            "required": true,
+            "schema": {
+              "title": "X-Assistant-Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Knowledge-Base-Id",
+            "required": true,
+            "schema": {
+              "title": "X-Knowledge-Base-Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SpecRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidateResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Validate a specification (structure, tools, tenancy, limits, approvals)",
+        "tags": [
+          "agents"
+        ]
+      }
+    },
+    "/internal/ingestion/jobs": {
+      "post": {
+        "operationId": "submit_job_internal_ingestion_jobs_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Internal-Service-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Internal-Service-Token"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Workspace-Id",
+            "required": true,
+            "schema": {
+              "title": "X-Workspace-Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Assistant-Id",
+            "required": true,
+            "schema": {
+              "title": "X-Assistant-Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Knowledge-Base-Id",
+            "required": true,
+            "schema": {
+              "title": "X-Knowledge-Base-Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IngestionJobRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IngestionJobResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Submit an ingestion job (async via Celery)",
+        "tags": [
+          "ingestion"
+        ]
+      }
+    },
+    "/internal/ingestion/jobs/{jobId}": {
+      "get": {
+        "operationId": "job_status_internal_ingestion_jobs__jobId__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "jobId",
+            "required": true,
+            "schema": {
+              "title": "Jobid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Internal-Service-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Internal-Service-Token"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Workspace-Id",
+            "required": true,
+            "schema": {
+              "title": "X-Workspace-Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Assistant-Id",
+            "required": true,
+            "schema": {
+              "title": "X-Assistant-Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Knowledge-Base-Id",
+            "required": true,
+            "schema": {
+              "title": "X-Knowledge-Base-Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IngestionJobResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Job status and progress",
+        "tags": [
+          "ingestion"
+        ]
+      }
+    },
+    "/internal/knowledge/index-approved": {
+      "post": {
+        "operationId": "index_approved_internal_knowledge_index_approved_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Internal-Service-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Internal-Service-Token"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Workspace-Id",
+            "required": true,
+            "schema": {
+              "title": "X-Workspace-Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Assistant-Id",
+            "required": true,
+            "schema": {
+              "title": "X-Assistant-Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Knowledge-Base-Id",
+            "required": true,
+            "schema": {
+              "title": "X-Knowledge-Base-Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IndexApprovedRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IndexApprovedResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Index, replace or revoke a human-approved answer",
+        "tags": [
+          "knowledge"
+        ]
+      }
+    },
+    "/internal/knowledge/reindex": {
+      "post": {
+        "operationId": "reindex_internal_knowledge_reindex_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Internal-Service-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Internal-Service-Token"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Workspace-Id",
+            "required": true,
+            "schema": {
+              "title": "X-Workspace-Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Assistant-Id",
+            "required": true,
+            "schema": {
+              "title": "X-Assistant-Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Knowledge-Base-Id",
+            "required": true,
+            "schema": {
+              "title": "X-Knowledge-Base-Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReindexRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IngestionJobResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Re-index a source (re-embed or re-fetch)",
+        "tags": [
+          "knowledge"
+        ]
+      }
+    },
+    "/internal/knowledge/sources/{sourceId}": {
+      "delete": {
+        "operationId": "delete_source_internal_knowledge_sources__sourceId__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sourceId",
+            "required": true,
+            "schema": {
+              "pattern": "^[0-9a-fA-F]{24}$",
+              "title": "Sourceid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Internal-Service-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Internal-Service-Token"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Workspace-Id",
+            "required": true,
+            "schema": {
+              "title": "X-Workspace-Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Assistant-Id",
+            "required": true,
+            "schema": {
+              "title": "X-Assistant-Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Knowledge-Base-Id",
+            "required": true,
+            "schema": {
+              "title": "X-Knowledge-Base-Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Delete Source Internal Knowledge Sources  Sourceid  Delete",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Delete a source and its indexed content",
+        "tags": [
+          "knowledge"
+        ]
+      }
+    },
+    "/internal/rag/query": {
+      "post": {
+        "operationId": "rag_query_internal_rag_query_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Internal-Service-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Internal-Service-Token"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Workspace-Id",
+            "required": true,
+            "schema": {
+              "title": "X-Workspace-Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Assistant-Id",
+            "required": true,
+            "schema": {
+              "title": "X-Assistant-Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Knowledge-Base-Id",
+            "required": true,
+            "schema": {
+              "title": "X-Knowledge-Base-Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RagQueryRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RagQueryResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Grounded answer with citations",
+        "tags": [
+          "rag"
+        ]
+      }
+    },
+    "/internal/rag/query/stream": {
+      "post": {
+        "operationId": "rag_query_stream_internal_rag_query_stream_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Internal-Service-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Internal-Service-Token"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Workspace-Id",
+            "required": true,
+            "schema": {
+              "title": "X-Workspace-Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Assistant-Id",
+            "required": true,
+            "schema": {
+              "title": "X-Assistant-Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Knowledge-Base-Id",
+            "required": true,
+            "schema": {
+              "title": "X-Knowledge-Base-Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RagQueryRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "text/event-stream": {}
+            },
+            "description": "Events: `meta`, `token`*, `final` (authoritative, validated citations) or `error`."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Streaming answer (Server-Sent Events)",
+        "tags": [
+          "rag"
+        ]
+      }
+    },
+    "/internal/rag/retrieve": {
+      "post": {
+        "operationId": "rag_retrieve_internal_rag_retrieve_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Internal-Service-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Internal-Service-Token"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Workspace-Id",
+            "required": true,
+            "schema": {
+              "title": "X-Workspace-Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Assistant-Id",
+            "required": true,
+            "schema": {
+              "title": "X-Assistant-Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Knowledge-Base-Id",
+            "required": true,
+            "schema": {
+              "title": "X-Knowledge-Base-Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RetrieveRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RetrieveResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Retrieve evidence passages without generation",
+        "tags": [
+          "rag"
+        ]
+      }
+    },
+    "/internal/tools": {
+      "get": {
+        "operationId": "list_tools_internal_tools_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "includeDisabled",
+            "required": false,
+            "schema": {
+              "default": false,
+              "title": "Includedisabled",
+              "type": "boolean"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Internal-Service-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Internal-Service-Token"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Workspace-Id",
+            "required": true,
+            "schema": {
+              "title": "X-Workspace-Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Assistant-Id",
+            "required": true,
+            "schema": {
+              "title": "X-Assistant-Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Knowledge-Base-Id",
+            "required": true,
+            "schema": {
+              "title": "X-Knowledge-Base-Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ToolDefinition"
+                  },
+                  "title": "Response List Tools Internal Tools Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Tools this workspace may use (platform + workspace-specific)",
+        "tags": [
+          "tools"
+        ]
+      }
+    },
+    "/internal/tools/validate": {
+      "post": {
+        "operationId": "validate_tool_internal_tools_validate_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Internal-Service-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Internal-Service-Token"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Workspace-Id",
+            "required": true,
+            "schema": {
+              "title": "X-Workspace-Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Assistant-Id",
+            "required": true,
+            "schema": {
+              "title": "X-Assistant-Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Knowledge-Base-Id",
+            "required": true,
+            "schema": {
+              "title": "X-Knowledge-Base-Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ToolValidateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Validate Tool Internal Tools Validate Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Validate a tool definition (schemas, risk/approval consistency, REST config)",
+        "tags": [
+          "tools"
+        ]
+      }
+    }
+  }
+}

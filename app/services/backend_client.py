@@ -5,6 +5,13 @@ Contract (all requests carry X-Internal-Service-Token and the tenant headers):
   POST /internal/ai/jobs/{jobId}/status                    -> {"ok": true}
   POST /internal/ai/knowledge-gaps                         -> {"ok": true}
   POST /internal/ai/knowledge-published                    -> {"ok": true}
+Phase 3 (agents):
+  GET  /internal/ai/workspaces/{ws}/entitlements           -> {"serviceMode": "RAG_ONLY"|"AGENTIC_RAG", "enabled": bool}
+  POST /internal/ai/approvals                              -> {"approvalId": str, "expiresAt": iso8601}
+  GET  /internal/ai/approvals/{approvalId}                 -> {approvalId,status,actionHash,reviewedBy,expiresAt,agentRunId}
+  POST /internal/ai/approvals/{approvalId}/revoke          -> {"ok": true}
+  POST /internal/ai/escalations                            -> {"ok": true}
+  POST /internal/ai/agent-runs/{runId}/status              -> {"ok": true}
 """
 
 from __future__ import annotations
@@ -54,6 +61,37 @@ class BackendClient:
 
     def post_knowledge_published(self, tenant: TenantContext, event: dict) -> dict:
         resp = self._client.post("/internal/ai/knowledge-published", json=event, headers=tenant_headers(tenant))
+        resp.raise_for_status()
+        return resp.json()
+
+    # ---- agents ---------------------------------------------------------
+    def get_entitlements(self, tenant: TenantContext) -> dict:
+        resp = self._client.get(f"/internal/ai/workspaces/{tenant.workspace_id}/entitlements", headers=tenant_headers(tenant))
+        resp.raise_for_status()
+        return resp.json()
+
+    def create_approval(self, tenant: TenantContext, payload: dict) -> dict:
+        resp = self._client.post("/internal/ai/approvals", json=payload, headers=tenant_headers(tenant))
+        resp.raise_for_status()
+        return resp.json()
+
+    def get_approval(self, tenant: TenantContext, approval_id: str) -> dict:
+        resp = self._client.get(f"/internal/ai/approvals/{approval_id}", headers=tenant_headers(tenant))
+        resp.raise_for_status()
+        return resp.json()
+
+    def revoke_approval(self, tenant: TenantContext, approval_id: str) -> dict:
+        resp = self._client.post(f"/internal/ai/approvals/{approval_id}/revoke", headers=tenant_headers(tenant))
+        resp.raise_for_status()
+        return resp.json()
+
+    def post_escalation(self, tenant: TenantContext, event: dict) -> dict:
+        resp = self._client.post("/internal/ai/escalations", json=event, headers=tenant_headers(tenant))
+        resp.raise_for_status()
+        return resp.json()
+
+    def post_agent_run_status(self, tenant: TenantContext, run_id: str, status: dict) -> dict:
+        resp = self._client.post(f"/internal/ai/agent-runs/{run_id}/status", json=status, headers=tenant_headers(tenant))
         resp.raise_for_status()
         return resp.json()
 
