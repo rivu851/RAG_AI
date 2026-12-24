@@ -71,7 +71,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     register_exception_handlers(app)
     for module in (health_routes, rag_routes, agent_routes, ingestion_routes, knowledge_routes):
-        app.include_router(module.router)
+        app.include_router(module.router, include_in_schema=module is health_routes)  # legacy /<x>/status scaffolds stay hidden
+    for module in (rag_routes, ingestion_routes, knowledge_routes):
+        app.include_router(module.internal_router)
     return app
 
 

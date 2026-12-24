@@ -23,6 +23,9 @@ _UPDATE_OPS_WITH_FIELDS = ("$set", "$unset", "$setOnInsert", "$inc", "$rename", 
 
 class TenantRepository:
     collection_name: str = ""
+    # Tenant fields enforced on reads/inserts. Knowledge data is shared by every
+    # assistant of a knowledge base, so KnowledgeRepository narrows this.
+    scope_fields: tuple[str, ...] = TENANT_FIELDS
 
     def __init__(self, db: Database, tenant: TenantContext) -> None:
         if not isinstance(tenant, TenantContext):
@@ -37,18 +40,23 @@ class TenantRepository:
         return self._tenant
 
     # -- helpers -----------------------------------------------------------
+    @property
+    def scope_filter(self) -> dict[str, str]:
+        full = self._tenant.as_filter()
+        return {k: full[k] for k in self.scope_fields}
+
     def _scoped(self, flt: Mapping[str, Any] | None) -> dict[str, Any]:
-        tenant_filter = self._tenant.as_filter()
+        tenant_filter = self.scope_filter
         if not flt:
             return tenant_filter
         return {"$and": [dict(flt), tenant_filter]}
 
     def _check_doc(self, doc: Mapping[str, Any]) -> dict[str, Any]:
-        tenant_filter = self._tenant.as_filter()
+        full = self._tenant.as_filter()
         for key in TENANT_FIELDS:
-            if key in doc and doc[key] != tenant_filter[key]:
+            if key in doc and doc[key] != full[key]:
                 raise TenantScopeError(f"Document {key} does not match the active tenant")
-        return {**doc, **tenant_filter}
+        return {**doc, **self.scope_filter}
 
     def _check_update(self, update: Mapping[str, Any]) -> None:
         for op, fields in update.items():
@@ -86,6 +94,16 @@ class TenantRepository:
     def update_many(self, flt: Mapping[str, Any], update: Mapping[str, Any]) -> int:
         self._check_update(update)
         return self._col.update_many(self._scoped(flt), dict(update)).modified_count
+
+    def find_one_and_update(self, flt: Mapping[str, Any], update: Mapping[str, Any], *, return_new: bool = True):
+        self._check_update(update)
+        from pymongo import ReturnDocument
+
+        return self._col.find_one_and_update(
+            self._scoped(flt),
+            dict(update),
+            return_document=ReturnDocument.AFTER if return_new else ReturnDocument.BEFORE,
+        )
 
     def delete_one(self, flt: Mapping[str, Any]) -> int:
         return self._col.delete_one(self._scoped(flt)).deleted_count

@@ -57,6 +57,10 @@ class Settings(BaseSettings):
     # --- Embeddings --------------------------------------------------------
     embedding_model: str | None = None
     embedding_dimension: int | None = Field(default=None, gt=0)
+    embedding_provider: Literal["sentence-transformers"] = "sentence-transformers"
+    embedding_batch_size: int = Field(default=32, ge=1, le=512)
+    embedding_device: str = "cpu"
+    embedding_query_cache_size: int = Field(default=256, ge=0)
 
     # --- Internal service auth --------------------------------------------
     internal_service_token: SecretStr | None = None
@@ -68,6 +72,49 @@ class Settings(BaseSettings):
     s3_access_key: SecretStr | None = None
     s3_secret_key: SecretStr | None = None
     s3_region: str | None = None
+
+    # --- Knowledge ingestion ----------------------------------------------
+    crawl_allowed_domains: str | None = None  # global allowlist (comma separated); None = per-request only
+    crawl_user_agent: str = "RAGBOT-Crawler/1.0"
+    crawl_max_pages: int = Field(default=50, ge=1, le=5000)
+    crawl_max_depth: int = Field(default=3, ge=0, le=10)
+    crawl_max_redirects: int = Field(default=5, ge=0, le=10)
+    crawl_timeout_seconds: float = Field(default=10.0, gt=0)
+    crawl_max_page_bytes: int = Field(default=5_000_000, gt=0)
+    crawl_delay_seconds: float = Field(default=0.0, ge=0)
+    crawl_respect_robots: bool = True
+    max_file_bytes: int = Field(default=20_000_000, gt=0)
+    max_inline_bytes: int = Field(default=3_000_000, gt=0)
+    max_pdf_pages: int = Field(default=500, gt=0)
+    max_document_chars: int = Field(default=5_000_000, gt=0)
+
+    # --- Chunking ----------------------------------------------------------
+    chunk_max_tokens: int = Field(default=200, ge=16)
+    chunk_overlap_tokens: int = Field(default=30, ge=0)
+    chunk_min_tokens: int = Field(default=8, ge=1)
+
+    # --- Retrieval ---------------------------------------------------------
+    retrieval_top_k: int = Field(default=6, ge=1, le=50)
+    retrieval_candidates: int = Field(default=40, ge=1, le=500)
+    min_relevance_score: float = Field(default=0.30, ge=-1, le=1)  # cosine similarity
+    min_evidence_chunks: int = Field(default=1, ge=1)
+    lexical_search_index: str | None = None  # Atlas Search index name; None = vector-only
+    reranker_model: str | None = None  # e.g. cross-encoder/ms-marco-MiniLM-L-6-v2; None = off
+    verify_index_readiness: bool = True
+    index_ready_timeout_seconds: float = Field(default=60.0, ge=0)
+
+    # --- Generation / learning --------------------------------------------
+    llm_max_output_tokens: int = Field(default=700, gt=0)
+    history_max_turns: int = Field(default=6, ge=0)
+    insufficient_evidence_message: str = (
+        "I don't have enough verified information in the knowledge base to answer that."
+    )
+    gap_similarity_threshold: float = Field(default=0.92, gt=0, le=1)
+
+    # --- Jobs / versions ---------------------------------------------------
+    dev_sync_ingestion: bool = False  # development only: run jobs inline without Celery
+    ingestion_max_retries: int = Field(default=3, ge=0)
+    knowledge_version_source: Literal["backend", "local"] = "backend"  # local = development only
 
     # ------------------------------------------------------------------ #
     @field_validator("*", mode="before")
@@ -94,6 +141,10 @@ class Settings(BaseSettings):
     def _fail_closed_when_strict(self) -> "Settings":
         if self.app_env not in STRICT_ENVS:
             return self
+        if self.dev_sync_ingestion or self.knowledge_version_source == "local":
+            raise ConfigurationError(
+                "DEV_SYNC_INGESTION and KNOWLEDGE_VERSION_SOURCE=local are development-only options"
+            )
         problems = self.missing_required()
         token = self.internal_service_token
         if token and len(token.get_secret_value()) < MIN_INTERNAL_TOKEN_LENGTH:
@@ -120,6 +171,19 @@ class Settings(BaseSettings):
         if self.llm_provider == "gemini":
             required["GEMINI_API_KEY"] = self.gemini_api_key
         return [name for name, value in required.items() if value is None]
+
+    @property
+    def embedding_model_name(self) -> str:
+        return self.embedding_model or "sentence-transformers/all-MiniLM-L6-v2"
+
+    @property
+    def embedding_dim(self) -> int:
+        return self.embedding_dimension or 384
+
+    @property
+    def crawl_global_allowlist(self) -> list[str]:
+        raw = self.crawl_allowed_domains or ""
+        return [d.strip().lower() for d in raw.split(",") if d.strip()]
 
     @property
     def is_production(self) -> bool:

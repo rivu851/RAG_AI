@@ -15,6 +15,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
+from app.config.settings import ConfigurationError
 from app.utils.logging import request_id_ctx
 
 logger = logging.getLogger(__name__)
@@ -77,7 +78,38 @@ def register_exception_handlers(app: FastAPI) -> None:
     async def _http(_: Request, exc: StarletteHTTPException):
         return _envelope(exc.status_code, "http_error", str(exc.detail), headers=getattr(exc, "headers", None))
 
+    @app.exception_handler(ConfigurationError)
+    async def _not_configured(_: Request, exc: ConfigurationError):
+        logger.error("not_configured", extra={"error": str(exc)})
+        return _envelope(503, "service_not_configured", "A required capability is not configured")
+
     @app.exception_handler(Exception)
     async def _unhandled(_: Request, exc: Exception):
         logger.error("unhandled_exception", exc_info=exc)
         return _envelope(500, "internal_error", "Internal server error")
+
+
+class UnsafeUrlError(AppError):
+    """URL rejected by SSRF / allowlist / robots policy (permanent, not retried)."""
+
+    status_code, code = 400, "unsafe_url"
+
+
+class InvalidContentError(AppError):
+    """Uploaded/fetched content failed validation (permanent, not retried)."""
+
+    status_code, code = 422, "invalid_content"
+
+
+class ProviderError(AppError):
+    """Upstream LLM/embedding provider failed: an operational error, not a knowledge gap."""
+
+    status_code, code = 502, "provider_error"
+
+
+class ConflictError(AppError):
+    status_code, code = 409, "conflict"
+
+
+class BadRequestError(AppError):
+    status_code, code = 400, "bad_request"
