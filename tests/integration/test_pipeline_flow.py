@@ -7,6 +7,7 @@ import pytest
 from app.schemas.knowledge import ApprovedQAInput, IngestionSpec
 from app.schemas.rag import HistoryTurn
 from app.utils.exceptions import BadRequestError, NotFoundError, ProviderError, ServiceUnavailableError
+from app.rag.retrieval.vector_search import LIVE
 from tests.fixtures.support import (
     CORPUS, OTHER_KB, OTHER_WS, SHIPPING_Q, TENANT, UNKNOWN_Q, ScriptedLLM, build_env, first_passage_answer, html_page, ingest_text,
 )
@@ -101,7 +102,7 @@ def test_approved_answer_replacement_and_revocation(env):
     env.pipeline.index_approved_qa(TENANT, mk("The CEO is Jane Doe, favourite colour green."))
     out = env.pipeline.index_approved_qa(TENANT, mk("The CEO is John Smith, favourite colour blue."))
     assert out.action == "replaced"
-    assert env.db["chunks"].count_documents({"metadata.approvalId": "appr_1"}) == 1  # old version removed
+    assert env.db["chunks"].count_documents({"metadata.approvalId": "appr_1", "retiredVersion": LIVE}) == 1  # old version retired
     r = env.pipeline.query(TENANT, UNKNOWN_Q)
     assert r.status == "answered" and "John Smith" in r.citations[0].snippet and "Jane" not in r.citations[0].snippet
     same = env.pipeline.index_approved_qa(TENANT, mk("The CEO is John Smith, favourite colour blue."))
@@ -118,7 +119,7 @@ def test_duplicate_ingestion_is_idempotent_and_changed_content_replaces(env):
     assert b.unchanged and chunks(env) == n and env.pipeline.versions.resolve(TENANT) == a.knowledge_version
     _, c = ingest_text(env, text=CORPUS.replace("five", "three"), source_id=str(sid))
     assert not c.unchanged and c.knowledge_version == a.knowledge_version + 1 and c.source_version == 2
-    assert env.db["chunks"].count_documents({"sourceVersion": 1}) == 0  # superseded rows cleaned up
+    assert env.db["chunks"].count_documents({"sourceVersion": 1, "retiredVersion": LIVE}) == 0  # superseded rows retired
     r = env.pipeline.query(TENANT, SHIPPING_Q)
     assert "three" in r.citations[0].snippet and "five" not in r.citations[0].snippet
 
@@ -194,7 +195,7 @@ def test_reindex_without_refetch_keeps_content_answerable(env):
     assert r.knowledge_version == a.knowledge_version + 1 and r.chunks == a.chunks and not r.unchanged
     q = env.pipeline.query(TENANT, SHIPPING_Q)
     assert q.status == "answered" and q.citations[0].headings == ["Shipping"]
-    assert env.db["chunks"].count_documents({"sourceVersion": 1}) == 0
+    assert env.db["chunks"].count_documents({"sourceVersion": 1, "retiredVersion": LIVE}) == 0
 
 
 def test_delete_source_removes_knowledge(env):

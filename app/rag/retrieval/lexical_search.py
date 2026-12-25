@@ -35,6 +35,7 @@ def build_lexical_pipeline(
                         {"equals": {"path": "knowledgeBaseId", "value": tenant.knowledge_base_id}},
                         {"equals": {"path": "embeddingModel", "value": embedding_model}},
                         {"range": rng},
+                        {"range": {"path": "retiredVersion", "gt": version}},
                     ],
                 },
             }

@@ -182,6 +182,7 @@ class AgentPipeline:
                 status=FactoryStatus.DEPENDENCY_NOT_READY.value, knowledge=kres.to_dict(), missingCapabilities=sel.missing_capabilities,
                 warnings=[f"No authorized tool exists for capability '{c}'. Register it in the workspace tool registry." for c in sel.missing_capabilities],
             )
+        requirements = workflow_generator.align_slots(requirements, sel)
         notes: list[str] = []
         wf = workflow
         if wf is None and use_llm_workflow and self.llm is not None:

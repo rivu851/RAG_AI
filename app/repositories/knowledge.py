@@ -8,12 +8,14 @@ which applies its own tenant + version filter inside `$vectorSearch`.
 
 from __future__ import annotations
 
+import time
 from datetime import datetime, timezone
 from typing import Any
 
 from bson import ObjectId
 from pymongo.errors import DuplicateKeyError
 
+from app.rag.retrieval.vector_search import LIVE
 from app.repositories.base import TenantRepository
 
 
@@ -67,8 +69,18 @@ class DocumentRepository(KnowledgeRepository):
 class ChunkRepository(KnowledgeRepository):
     collection_name = "chunks"
 
-    def delete_source_versions_before(self, source_id: ObjectId, source_version: int) -> int:
-        return self.delete_many({"sourceId": source_id, "sourceVersion": {"$lt": source_version}})
+    def retire(self, source_id: ObjectId, at_version: int) -> int:
+        """Hide a source's older chunks from queries at `at_version` and later; older queries still see them."""
+        return self.update_many(
+            {"sourceId": source_id, "knowledgeVersion": {"$lt": at_version}, "retiredVersion": LIVE},
+            {"$set": {"retiredVersion": at_version, "retiredAt": time.time()}},
+        )
+
+    def restore(self, flt: dict[str, Any]) -> int:
+        return self.update_many(flt, {"$set": {"retiredVersion": LIVE}, "$unset": {"retiredAt": ""}})
+
+    def purge_retired(self, active_version: int, older_than: float) -> int:
+        return self.delete_many({"retiredVersion": {"$lte": active_version}, "retiredAt": {"$lt": older_than}})
 
     def delete_source(self, source_id: ObjectId) -> int:
         return self.delete_many({"sourceId": source_id})
@@ -90,10 +102,26 @@ class KnowledgeStateRepository(KnowledgeRepository):
         if state:
             return state
         try:
-            self.insert_one({"latestVersion": 0, "publishedVersion": 0})
+            # Deterministic _id: one row per knowledge base even before indexes exist (the lock relies on it).
+            self.insert_one({"_id": f"{self.tenant.workspace_id}:{self.tenant.knowledge_base_id}", "latestVersion": 0, "publishedVersion": 0})
         except DuplicateKeyError:
             pass
         return self.find_one()
+
+    # -- publish lock: one writer at a time may allocate, write and publish a version -------------
+    def try_lock(self, owner: str, ttl: float) -> bool:
+        self.ensure()
+        now = time.time()
+        return self.find_one_and_update(
+            {"$or": [{"lockOwner": None}, {"lockExpiresAt": {"$lt": now}}]},
+            {"$set": {"lockOwner": owner, "lockExpiresAt": now + ttl}},
+        ) is not None
+
+    def renew_lock(self, owner: str, ttl: float) -> bool:
+        return self.find_one_and_update({"lockOwner": owner}, {"$set": {"lockExpiresAt": time.time() + ttl}}) is not None
+
+    def unlock(self, owner: str) -> None:
+        self.update_one({"lockOwner": owner}, {"$set": {"lockOwner": None, "lockExpiresAt": 0}})
 
     def allocate_version(self) -> int:
         self.ensure()

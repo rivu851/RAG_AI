@@ -277,6 +277,9 @@ def validate_spec(spec: AgentSpecification, registry: ToolRegistry, tenant: Tena
         t = resolved.get(n.toolId or "")
         if not t:
             continue
+        unfed = sorted(set((t.inputSchema or {}).get("required", [])) - set(n.inputMapping))
+        if unfed:
+            c.err("tool_inputs_missing", f"tool '{t.toolId}' needs inputs the node never provides: {unfed}", n.id)
         need_gate = t.requiresApproval or (t.sideEffects and t.riskLevel.value == "high")
         if need_gate and sub is None and n.id not in gates:
             c.err("approval_gate_missing", f"tool '{t.toolId}' requires approval but node has no approval gate", n.id)

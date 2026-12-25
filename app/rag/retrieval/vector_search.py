@@ -23,6 +23,9 @@ from app.utils.exceptions import ServiceUnavailableError, TenantScopeError
 logger = logging.getLogger(__name__)
 
 CHUNKS_COLLECTION = "chunks"
+# `retiredVersion` of a chunk that nothing has replaced. A replaced chunk carries the knowledge version that
+# replaced it, so queries still on an older version keep seeing it. Exact as a double (Atlas Search numbers).
+LIVE = 2**53
 
 
 def _require_scope(tenant: TenantContext) -> None:
@@ -42,6 +45,7 @@ def build_vector_filter(tenant: TenantContext, embedding_model: str, version: in
             {"knowledgeBaseId": {"$eq": tenant.knowledge_base_id}},
             {"embeddingModel": {"$eq": embedding_model}},
             version_clause(version, exact),
+            {"retiredVersion": {"$gt": version}},
         ]
     }
 

@@ -41,5 +41,7 @@ def merge_answers(llm: LLMProvider, req: AgentRequirements, answers: list[Clarif
     qa = "\n".join(f"Q({a.questionId}): {a.question or ''}\nA: {a.answer}" for a in answers)
     prompt = f"Current requirements JSON:\n{req.model_dump_json()}\n\nClarification answers:\n{fence_untrusted('answers', qa, 6000)}"
     merged = structured_complete(llm, AgentRequirements, prompt, system=P.MERGE_SYSTEM, max_output_tokens=3000, usage_sink=usage)
-    merged.openQuestions = [q for q in merged.openQuestions if q not in req.openQuestions]  # answered ones drop out
+    # Answered ones drop out; so does anything that is just an answer echoed back as a "question".
+    said = [a.answer.strip().lower() for a in answers if a.answer.strip()]
+    merged.openQuestions = [q for q in merged.openQuestions if q not in req.openQuestions and not any(q.strip().lower() in s or s in q.lower() for s in said)]
     return normalize(merged)

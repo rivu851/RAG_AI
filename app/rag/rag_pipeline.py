@@ -121,7 +121,8 @@ class RagPipeline:
         )
 
     def indexer(self, tenant: TenantContext) -> KnowledgeIndexer:
-        return KnowledgeIndexer(self.db, tenant, self.embedder, self._chunker(), self.settings, self.retriever.vector)
+        return KnowledgeIndexer(self.db, tenant, self.embedder, self._chunker(), self.settings, self.retriever.vector,
+                                active_version=lambda: self.versions.resolve(tenant))
 
     def _default_fetcher(self, allowed: list[str]) -> SafeFetcher:
         s = self.settings
@@ -326,7 +327,7 @@ class RagPipeline:
         if declined or is_decline(text):
             return self._fallback(p, gap_reason="model_declined", usage=usage)
         chunks = p.retrieval.chunks
-        cites = build_citations(text, chunks)
+        cites = build_citations(text, chunks, p.question)
         if not cites.citations or cites.groundedness == 0.0:
             logger.info("answer_rejected_uncited", extra={"invalid_ids": cites.invalid_ids})
             return self._fallback(p, gap_reason="uncited_answer", usage=usage)

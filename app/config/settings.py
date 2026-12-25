@@ -102,6 +102,8 @@ class Settings(BaseSettings):
     reranker_model: str | None = None  # e.g. cross-encoder/ms-marco-MiniLM-L-6-v2; None = off
     verify_index_readiness: bool = True
     index_ready_timeout_seconds: float = Field(default=60.0, ge=0)
+    knowledge_lock_wait_seconds: float = Field(default=180.0, ge=0)
+    superseded_retention_seconds: int = Field(default=86400, ge=0)
 
     # --- Generation / learning --------------------------------------------
     llm_max_output_tokens: int = Field(default=700, gt=0)

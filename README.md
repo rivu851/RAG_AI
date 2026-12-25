@@ -48,7 +48,7 @@ query -> embed -> Atlas $vectorSearch (+ optional Atlas Search) -> RRF -> dedupe
       -> evidence check -> Gemini (grounded prompt) -> citation validation -> confidence
 ```
 
-* **Versioning.** Every KB has a `knowledgeVersion`. New chunks are written with a version *higher* than the published one, so queries (`knowledgeVersion <= active`) cannot see them. After the chunks are counted and found through the vector index, the published pointer moves and only then are the replaced source's old rows deleted. A failure at any point leaves the previous version serving. The active version is `min(backend active-version, locally published)`.
+* **Versioning.** Every KB has a `knowledgeVersion`. New chunks are written with a version *higher* than the published one, so queries (`knowledgeVersion <= active`) cannot see them. After the chunks are counted and found through the vector index, the published pointer moves A failure at any point leaves the previous version serving. Replaced rows are kept (marked `retiredVersion`) while the backend's active version or a pinned agent run may still need them, and purged by a later indexing job after `SUPERSEDED_RETENTION_SECONDS` (default 1 day). One job at a time publishes per knowledge base. Deleting a source or revoking an answer removes it immediately. The active version is `min(backend active-version, locally published)`.
 * **Tenancy.** Retrieval builds its own filter *inside* `$vectorSearch` / `$search` (`workspaceId`, `knowledgeBaseId`, `embeddingModel`, `knowledgeVersion`), because the generic repository cannot wrap an aggregation stage. Knowledge is shared by the assistants of a knowledge base, so knowledge collections are scoped by workspace + knowledge base.
 * **Evidence, not vibes.** An answer is only generated if at least one passage reaches `MIN_RELEVANCE_SCORE` cosine similarity. Otherwise (or if the model declines, or its answer carries no verifiable citation) the transparent fallback is returned and a knowledge-gap event is created. Provider/database/backend outages are errors (502/503), never gaps.
 * **Confidence** is a deterministic weighted mean of retrieval similarity, citation coverage and groundedness (`heuristic_v1`, components returned). It is `null` for fallbacks. Citations are only passages that were retrieved *and* referenced; unknown `[n]` markers are stripped.
@@ -77,7 +77,7 @@ python scripts/create_atlas_indexes.py --wait 180        # create regular indexe
 python scripts/create_atlas_indexes.py --lexical         # also the optional keyword index; then set LEXICAL_SEARCH_INDEX=ragbot_text_index
 ```
 
-The vector index covers `chunks.embedding` (384 dims, cosine) with filter fields `workspaceId`, `knowledgeBaseId`, `knowledgeVersion`, `embeddingModel`. Changing the embedding model/dimension requires a new index and a re-index of every source.
+The vector index covers `chunks.embedding` (384 dims, cosine) with filter fields `workspaceId`, `knowledgeBaseId`, `knowledgeVersion`, `retiredVersion`, `embeddingModel`. Changing the embedding model/dimension requires a new index and a re-index of every source.
 
 ### Running everything
 
@@ -124,7 +124,7 @@ Invoke-RestMethod -Method Post http://localhost:8000/internal/rag/query -Headers
 
 Source types: `website_url`, `website_crawl` (`maxPages`, `maxDepth`), `sitemap`, `file` (`storageKey` in S3 or inline `contentBase64`; pdf/docx/txt/md), `raw_text`, `approved_qa`.
 
-Crawler safety: http(s) only, ports 80/443/8080/8443, no URL credentials, domain allowlist (`allowedDomains`, default = the start host, further limited by `CRAWL_ALLOWED_DOMAINS`), every DNS answer must be public, redirects followed manually and re-validated, response size/type caps, robots.txt (5xx = disallow) and crawl-delay honoured. *Residual risk:* DNS is resolved by the validator and again by the HTTP client (rebinding window) — also block private ranges at the network layer for crawler workers.
+Crawler safety: http(s) only, ports 80/443/8080/8443, no URL credentials, domain allowlist (`allowedDomains`, default = the start host, further limited by `CRAWL_ALLOWED_DOMAINS`), every DNS answer must be public, redirects followed manually and re-validated, response size/type caps, robots.txt (5xx = disallow) and crawl-delay honoured. Connections are pinned to the validated IP (`PinnedIPTransport`); still block private ranges at the network layer for crawler workers.
 
 ### Testing
 

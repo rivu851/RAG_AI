@@ -7,6 +7,8 @@ from typing import Any
 from pymongo import ASCENDING, IndexModel
 from pymongo.database import Database
 
+from app.rag.retrieval.vector_search import LIVE
+
 SCOPE = [("workspaceId", ASCENDING), ("knowledgeBaseId", ASCENDING)]
 
 
@@ -18,6 +20,7 @@ def vector_index_definition(dimensions: int) -> dict[str, Any]:
             {"type": "filter", "path": "workspaceId"},
             {"type": "filter", "path": "knowledgeBaseId"},
             {"type": "filter", "path": "knowledgeVersion"},
+            {"type": "filter", "path": "retiredVersion"},
             {"type": "filter", "path": "embeddingModel"},
         ]
     }
@@ -34,6 +37,7 @@ def lexical_index_definition() -> dict[str, Any]:
                 "knowledgeBaseId": {"type": "token"},
                 "embeddingModel": {"type": "token"},
                 "knowledgeVersion": {"type": "number"},
+                "retiredVersion": {"type": "number"},
             },
         }
     }
@@ -41,6 +45,8 @@ def lexical_index_definition() -> dict[str, Any]:
 
 def ensure_indexes(db: Database) -> list[str]:
     created: list[str] = []
+    # Rows written before `retiredVersion` existed would be filtered out of every query.
+    db["chunks"].update_many({"retiredVersion": {"$exists": False}}, {"$set": {"retiredVersion": LIVE}})
     spec = {
         "sources": [IndexModel(SCOPE + [("status", ASCENDING)]), IndexModel(SCOPE + [("key", ASCENDING)], sparse=True)],
         "documents": [IndexModel(SCOPE + [("sourceId", ASCENDING), ("version", ASCENDING)])],

@@ -12,13 +12,15 @@ import re
 from pymongo.database import Database
 
 from app.rag.retrieval.lexical_search import LexicalSearcher
-from app.rag.retrieval.vector_search import CHUNKS_COLLECTION, VectorSearcher, cosine, to_retrieved
+from app.rag.retrieval.vector_search import CHUNKS_COLLECTION, LIVE, VectorSearcher, cosine, to_retrieved
 
 
 def _matches(doc, tenant, embedding_model, version, exact):
     if doc.get("workspaceId") != tenant.workspace_id or doc.get("knowledgeBaseId") != tenant.knowledge_base_id:
         return False
     if embedding_model is not None and doc.get("embeddingModel") != embedding_model:
+        return False
+    if doc.get("retiredVersion", LIVE) <= version:
         return False
     kv = doc.get("knowledgeVersion", 0)
     return kv == version if exact else kv <= version

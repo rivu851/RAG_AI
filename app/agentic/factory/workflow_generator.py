@@ -54,6 +54,45 @@ def _tool_inputs(tool: ToolDefinition, slots: list[SlotSpec]) -> dict[str, str]:
     return mapping
 
 
+_TYPED = ("email", "phone", "order_id")
+_FROM_MESSAGE = ("query", "message", "text")
+DEFAULT_CONSENT = "May we store these details so our team can contact you? Please reply yes to consent."
+
+
+def align_slots(req: AgentRequirements, sel: ToolSelection) -> AgentRequirements:
+    """Make the collected slots match the selected tools' arguments. The analyser names fields freely
+    ("customer_email") and may omit some; a tool only receives what its input schema asks for, by name."""
+    req = req.model_copy(deep=True)
+    tools = {t.toolId: t for t in sel.tools}
+    for intent in (i for i in req.intents if i.kind == "action"):
+        tool = tools.get(sel.capability_map.get(intent.capability or "") or "")
+        if tool is None:
+            continue
+        schema = tool.inputSchema or {}
+        props, required = schema.get("properties", {}), set(schema.get("required", []))
+        for name, spec in props.items():
+            mine = [s for s in req.inputRequirements if not s.forIntents or intent.name in s.forIntents]
+            if name in _FROM_MESSAGE or any(s.name == name for s in mine):
+                continue
+            consent = spec.get("const") is True
+            match = next((s for s in mine if s.name not in props and (
+                s.name.endswith(f"_{name}") or (name in _TYPED and s.type == name) or (consent and s.consent))), None)
+            if match is None:
+                if name not in required:
+                    continue
+                label = name.replace("_", " ")
+                match = SlotSpec(name=name, description=label, forIntents=[intent.name],
+                                 question=DEFAULT_CONSENT if consent else f"Could you please provide your {label}?")
+                req.inputRequirements.append(match)
+            match.name = name
+            match.required = name in required
+            if consent:
+                match.type, match.consent = "boolean", True
+            elif name in _TYPED:
+                match.type = name
+    return req
+
+
 def _result_template(node_id: str, tool: ToolDefinition) -> str:
     props = [p for p in (tool.outputSchema or {}).get("properties", {}) if p not in ("found", "verified", "dryRun", "created", "updated", "sent")]
     if tool.sideEffects:

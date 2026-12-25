@@ -46,7 +46,7 @@ def test_lexical_pipeline_filters_tenant_and_version_inside_search_stage():
 def test_index_definitions():
     d = vector_index_definition(384)["fields"]
     assert d[0] == {"type": "vector", "path": "embedding", "numDimensions": 384, "similarity": "cosine"}
-    assert {f["path"] for f in d if f["type"] == "filter"} == {"workspaceId", "knowledgeBaseId", "knowledgeVersion", "embeddingModel"}
+    assert {f["path"] for f in d if f["type"] == "filter"} == {"workspaceId", "knowledgeBaseId", "knowledgeVersion", "retiredVersion", "embeddingModel"}
     assert lexical_index_definition()["mappings"]["fields"]["text"]["type"] == "string"
 
 
