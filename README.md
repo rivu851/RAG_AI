@@ -122,7 +122,7 @@ Invoke-RestMethod -Method Post http://localhost:8000/internal/ingestion/jobs -He
 Invoke-RestMethod -Method Post http://localhost:8000/internal/rag/query -Headers $h -ContentType application/json -Body '{"question":"How long does shipping take?"}'
 ```
 
-Source types: `website_url`, `website_crawl` (`maxPages`, `maxDepth`), `sitemap`, `file` (`storageKey` in S3 or inline `contentBase64`; pdf/docx/txt/md), `raw_text`, `approved_qa`.
+Source types: `website_url`, `website_crawl` (`maxPages`, `maxDepth`), `sitemap`, `file` (`storageKey` in S3 or inline `contentBase64`; pdf/docx/txt/md; a `storageKey` of the backend form `tenants/<workspaceId>/knowledge/...` is read as given when the workspace is the caller's, any other name is relative to the tenant prefix), `raw_text`, `approved_qa`.
 
 Crawler safety: http(s) only, ports 80/443/8080/8443, no URL credentials, domain allowlist (`allowedDomains`, default = the start host, further limited by `CRAWL_ALLOWED_DOMAINS`), every DNS answer must be public, redirects followed manually and re-validated, response size/type caps, robots.txt (5xx = disallow) and crawl-delay honoured. Connections are pinned to the validated IP (`PinnedIPTransport`); still block private ranges at the network layer for crawler workers.
 

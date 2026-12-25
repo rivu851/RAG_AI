@@ -12,6 +12,9 @@ from app.schemas.tenant import TenantContext
 from app.utils.exceptions import TenantScopeError
 
 
+BACKEND_KEY_ROOT = "tenants"
+
+
 class ObjectStorage:
     def __init__(self, settings: Settings) -> None:
         if not settings.s3_configured:
@@ -33,6 +36,19 @@ class ObjectStorage:
             raise TenantScopeError("Invalid object name")
         return f"{tenant.workspace_id}/{tenant.assistant_id}/{tenant.knowledge_base_id}/{clean}"
 
+    @classmethod
+    def readable_key(cls, tenant: TenantContext, name: str) -> str:
+        """Key to read for a `storageKey`. Uploads made by the backend are stored under
+        `tenants/<workspaceId>/knowledge/...` and are used as given, but only for the caller's own workspace.
+        Any other name is relative to this service's own tenant prefix."""
+        clean = posixpath.normpath(name).lstrip("/")
+        if clean.split("/", 1)[0] != BACKEND_KEY_ROOT:
+            return cls.tenant_key(tenant, name)
+        own = f"{BACKEND_KEY_ROOT}/{tenant.workspace_id}/knowledge/"
+        if clean != name or not name.startswith(own):
+            raise TenantScopeError("Object key does not belong to this workspace")
+        return name
+
     def put(self, tenant: TenantContext, name: str, data: bytes, content_type: str | None = None) -> str:
         key = self.tenant_key(tenant, name)
         extra = {"ContentType": content_type} if content_type else {}
@@ -40,7 +56,7 @@ class ObjectStorage:
         return key
 
     def get(self, tenant: TenantContext, name: str) -> bytes:
-        key = self.tenant_key(tenant, name)
+        key = self.readable_key(tenant, name)
         return self._client.get_object(Bucket=self._bucket, Key=key)["Body"].read()
 
     def delete(self, tenant: TenantContext, name: str) -> None:
