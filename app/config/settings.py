@@ -94,7 +94,7 @@ class Settings(BaseSettings):
     chunk_min_tokens: int = Field(default=8, ge=1)
 
     # --- Retrieval ---------------------------------------------------------
-    retrieval_top_k: int = Field(default=6, ge=1, le=50)
+    retrieval_top_k: int = Field(default=10, ge=1, le=50)
     retrieval_candidates: int = Field(default=40, ge=1, le=500)
     min_relevance_score: float = Field(default=0.30, ge=-1, le=1)  # cosine similarity
     min_evidence_chunks: int = Field(default=1, ge=1)

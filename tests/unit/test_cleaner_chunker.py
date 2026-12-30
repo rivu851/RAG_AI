@@ -83,3 +83,14 @@ def test_identical_text_same_hash():
 def test_tiny_limit_rejected():
     with pytest.raises(ValueError):
         Chunker(approx_token_counter, max_tokens=4)
+
+
+def test_separate_subjects_get_separate_chunks_and_short_lines_stay_with_what_follows():
+    delivery = "Delivery: we deliver within 8 km of the shop. Delivery costs 60 rupees and is free above 800 rupees."
+    returns = "Returns: if something is wrong with your order, tell us within 2 hours for a replacement or refund."
+    text = f"Our policies\n\n{delivery}\n\n{returns}"
+    chunks = Chunker(approx_token_counter).chunk_document(_doc(text))
+    assert [c.text for c in chunks] == [f"Our policies\n\n{delivery}", returns]
+    # re-indexing reads stored chunk text back: the paragraphs must still be visible in it
+    short = Chunker(approx_token_counter).chunk_document(_doc("Menu\n\nBread"))
+    assert short[0].text == "Menu\n\nBread"
